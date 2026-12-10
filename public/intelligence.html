@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="IFJ Intelligence Workbench — alat bantu analisis berbasis aturan yang berjalan di perangkat pengguna tanpa API AI.">
+<title>IFJ Intelligence Workbench</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1a1a1a;--line:#383838;--red:#e23b48;--muted:#aaa;--fg:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}a{color:#ff858c}
+header{padding:16px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+main{max-width:1050px;margin:auto;padding:28px 5% 70px}.kicker{color:var(--red);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.05;margin:12px 0}h2{margin:0 0 10px}.muted,small{color:var(--muted)}
+.notice{border-left:3px solid var(--red);background:#211719;padding:13px 16px;margin:20px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button{background:#333}.tabs button[aria-selected=true]{background:var(--red)}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:12px 0}.panel.active{display:block}
+label{display:block;margin:12px 0 5px;color:#ddd;font-size:14px}input,textarea,select{width:100%;padding:12px;background:#0b0b0b;color:white;border:1px solid #555;border-radius:7px;font:inherit}textarea{min-height:120px;resize:vertical}
+button{border:0;border-radius:7px;padding:11px 16px;background:var(--red);color:white;font:inherit;font-weight:750;cursor:pointer}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c0c0c;border:1px solid var(--line);border-radius:7px;padding:14px;margin-top:14px;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:8px;padding:14px;background:#151515}
+footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:600px){.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><strong>IFJ <span style="color:#e23b48">FOR HUMANITY</span></strong><nav><a href="/">Beranda</a><a href="/kotak-alat.html">Kotak Alat Warga</a><a href="/#tentang">Tentang IFJ</a></nav></header>
+<main>
+<div class="kicker">NO AI API KEY · LOCAL-FIRST · RULE-BASED TOOLS</div>
+<h1>IFJ INTELLIGENCE<br>WORKBENCH.</h1>
+<p class="muted">Ruang kerja eksperimental untuk membantu menyusun informasi, bukan mesin yang menentukan benar-salah atau menggantikan pendamping hukum.</p>
+<div class="notice"><strong>Privasi:</strong> fitur pada halaman ini memproses teks dan berkas di browser perangkat ini. Tidak ada API AI atau pengiriman ke server oleh alat-alat di bawah. Jangan gunakan perangkat bersama untuk data sensitif. Hasil klasifikasi berbasis kata kunci dapat keliru; periksa seluruh hasil secara manusiawi.</div>
+<div class="grid">
+<div class="card"><strong>Legal Drafting</strong><p class="muted">Kerangka dokumen dari input pengguna.</p></div>
+<div class="card"><strong>Chronology Builder</strong><p class="muted">Mengurutkan peristiwa berdasarkan tanggal.</p></div>
+<div class="card"><strong>Issue Classifier</strong><p class="muted">Saran kategori berbasis aturan dan kata kunci.</p></div>
+<div class="card"><strong>File Integrity</strong><p class="muted">Menghitung checksum SHA-256 pada perangkat.</p></div>
+</div>
+<div class="tabs" role="tablist">
+<button type="button" data-tab="draft" aria-selected="true">Bengkel Dokumen</button>
+<button type="button" data-tab="timeline" aria-selected="false">Kronologi</button>
+<button type="button" data-tab="classify" aria-selected="false">Klasifikasi</button>
+<button type="button" data-tab="hash" aria-selected="false">Hash Berkas</button>
+</div>
+<section id="draft" class="panel active">
+<h2>01 · Bengkel Dokumen</h2><p class="muted">Menghasilkan kerangka awal. Bukan nasihat hukum dan tidak mengisi dasar hukum secara otomatis.</p>
+<label>Jenis dokumen</label><select id="docType"><option>Kronologi Peristiwa</option><option>Pengaduan Masyarakat</option><option>Permohonan Informasi Publik</option><option>Permohonan Bantuan Hukum</option><option>Surat Keberatan</option></select>
+<label>Nama pemohon (opsional; gunakan data dummy untuk demo)</label><input id="person" maxlength="120" placeholder="Nama / organisasi">
+<label>Pokok persoalan</label><textarea id="issue" maxlength="4000" placeholder="Jelaskan persoalan secara faktual. Pisahkan fakta, dugaan, dan pendapat."></textarea>
+<label>Uraian peristiwa</label><textarea id="events" maxlength="6000" placeholder="Tuliskan peristiwa, tanggal, dan lokasi umum."></textarea>
+<label>Permintaan / tindak lanjut</label><textarea id="request" maxlength="3000" placeholder="Tuliskan tindakan yang dimohonkan."></textarea>
+<button id="makeDraft" type="button">Susun kerangka</button><div id="draftOutput" class="output" aria-live="polite">Hasil kerangka akan tampil di sini.</div>
+</section>
+<section id="timeline" class="panel">
+<h2>02 · Penyusun Kronologi</h2><p class="muted">Masukkan satu peristiwa per baris dengan format YYYY-MM-DD | peristiwa. Baris yang tidak sesuai format akan ditandai.</p>
+<label>Daftar peristiwa</label><textarea id="timelineInput" placeholder="2026-01-10 | Pertemuan awal dengan warga&#10;2026-01-12 | Surat permohonan diterima"></textarea>
+<button id="sortTimeline" type="button">Urutkan kronologi</button><div id="timelineOutput" class="output" aria-live="polite">Kronologi terurut akan tampil di sini.</div>
+</section>
+<section id="classify" class="panel">
+<h2>03 · Pemetaan Isu Awal</h2><p class="muted">Mesin aturan menghitung kecocokan kata kunci. Ini hanya saran awal, bukan penilaian hukum, diagnosis, atau verifikasi kejadian.</p>
+<label>Ringkasan anonim / data simulasi</label><textarea id="classifyInput" placeholder="Contoh: warga menerima pemberitahuan penggusuran dan kehilangan akses tempat tinggal."></textarea>
+<button id="classifyBtn" type="button">Petakan isu</button><div id="classifyOutput" class="output" aria-live="polite">Hasil pemetaan akan tampil di sini.</div>
+</section>
+<section id="hash" class="panel">
+<h2>04 · Pemeriksa Integritas Berkas</h2><p class="muted">Menghitung SHA-256 dari berkas yang dipilih di perangkat. Berkas tidak diunggah. Hash bukan bukti tunggal tentang waktu, sumber, keaslian, atau rantai penguasaan.</p>
+<label>Pilih berkas</label><input id="hashFile" type="file"><button id="hashBtn" type="button">Hitung SHA-256</button><div id="hashOutput" class="output" aria-live="polite">Checksum akan tampil di sini.</div>
+</section>
+<p class="notice"><strong>Batas kemampuan:</strong> versi ini tidak menggunakan model generatif, tidak membaca gambar/PDF melalui OCR, tidak memverifikasi fakta, tidak mencari preseden hukum, dan tidak mengirim aduan. Ini adalah alat bantu lokal berbasis aturan yang dapat bekerja tanpa API Key AI.</p>
+</main>
+<footer>IFJ FOR HUMANITY · Diciptakan oleh Drianda Alpha (RIAN) · Street Answer Artspace (SAA) · Prototipe pengembangan untuk demonstrasi dan pengujian dengan data simulasi.</footer>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));
+}));
+$("#makeDraft").addEventListener("click",()=>{
+ const v={type:$("#docType").value,person:$("#person").value.trim(),issue:$("#issue").value.trim(),events:$("#events").value.trim(),request:$("#request").value.trim()};
+ if(!v.issue||!v.events||!v.request){$("#draftOutput").textContent="Lengkapi pokok persoalan, uraian peristiwa, dan permintaan.";return;}
+ $("#draftOutput").textContent=v.type.toUpperCase()+"\n\n"+(v.person?"Pemohon: "+v.person+"\n\n":"")+"I. POKOK PERSOALAN\n"+v.issue+"\n\nII. URAIAN PERISTIWA\n"+v.events+"\n\nIII. PERMINTAAN / TINDAK LANJUT\n"+v.request+"\n\nCATATAN PEMERIKSAAN\nPeriksa identitas, tanggal, bukti, fakta, kewenangan penerima, dan dasar hukum yang berlaku. Draf ini belum ditinjau advokat atau pendamping hukum.";
+});
+$("#sortTimeline").addEventListener("click",()=>{
+ const lines=$("#timelineInput").value.split(/\n+/).map(s=>s.trim()).filter(Boolean), good=[], bad=[];
+ for(const line of lines){const m=line.match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(.+)$/);if(!m||Number.isNaN(Date.parse(m[1])))bad.push(line);else good.push({date:m[1],event:m[2]});}
+ good.sort((a,b)=>a.date.localeCompare(b.date));
+ $("#timelineOutput").textContent=(good.length?good.map((x,i)=>(i+1)+". "+x.date+" — "+x.event).join("\n"):"Tidak ada baris valid.")+(bad.length?"\n\nPerlu diperbaiki:\n"+bad.map(x=>"• "+x).join("\n"):"");
+});
+const rules={
+ "Konflik agraria":["tanah","lahan","perkebunan","sengketa tanah","konsesi"],
+ "Penggusuran":["gusur","penggusuran","relokasi","pembongkaran","rumah"],
+ "Hak pekerja":["upah","pesangon","phk","pemutusan hubungan kerja","buruh","jam kerja"],
+ "Kekerasan aparat":["polisi","tentara","aparat","penangkapan","pemukulan","penahanan"],
+ "Lingkungan":["limbah","pencemaran","hutan","tambang","sungai","lingkungan"],
+ "Pelayanan publik":["administrasi","rumah sakit","sekolah","pelayanan","bansos"],
+ "Hak asasi manusia":["diskriminasi","penyiksaan","kebebasan","hak asasi","intimidasi"],
+ "Kekerasan berbasis gender":["pelecehan","kekerasan seksual","pemaksaan","ancaman seksual"]
+};
+$("#classifyBtn").addEventListener("click",()=>{
+ const t=$("#classifyInput").value.toLowerCase();if(!t.trim()){ $("#classifyOutput").textContent="Masukkan ringkasan terlebih dahulu.";return;}
+ const scores=Object.entries(rules).map(([name,words])=>({name,words:words.filter(w=>t.includes(w))})).filter(x=>x.words.length).sort((a,b)=>b.words.length-a.words.length);
+ $("#classifyOutput").textContent=scores.length?scores.map((x,i)=>(i+1)+". "+x.name+" — "+x.words.length+" kata kunci cocok ("+x.words.join(", ")+")").join("\n")+"\n\nSaran kategori perlu diperiksa manusia. Kata kunci dapat muncul dalam konteks berbeda.":"Tidak ditemukan kecocokan kata kunci. Pilih kategori secara manual setelah membaca konteks.";
+});
+$("#hashBtn").addEventListener("click",async()=>{
+ const f=$("#hashFile").files[0];if(!f){$("#hashOutput").textContent="Pilih berkas terlebih dahulu.";return;}
+ if(!crypto.subtle){$("#hashOutput").textContent="Web Crypto tidak tersedia. Gunakan browser modern melalui koneksi aman.";return;}
+ $("#hashOutput").textContent="Menghitung…";
+ try{const digest=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());const hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");$("#hashOutput").textContent="Nama: "+f.name+"\nUkuran: "+f.size+" bytes\nSHA-256: "+hash+"\n\nCatat hash bersama konteks pengambilan dan pengelolaan berkas. Hash saja tidak membuktikan keaslian."; }
+ catch(e){$("#hashOutput").textContent="Gagal menghitung hash: "+e.message;}
+});
+</script>
+</body></html>

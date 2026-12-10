@@ -1,0 +1,17 @@
+name = "ifj-for-humanity"
+main = "src/index.ts"
+compatibility_date = "2026-12-10"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ifj-community-db"
+database_id = "PASTE_DATABASE_ID_HERE"
+
+[vars]
+APP_NAME = "IFJ FOR HUMANITY"
+APP_ENV = "development"

@@ -1,0 +1,15 @@
+{
+  "name": "ifj-for-humanity",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Independent Civic Justice Infrastructure by Street Answer Artspace",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute ifj-community-db --local --file=database/schema.sql",
+    "db:remote": "wrangler d1 execute ifj-community-db --remote --file=database/schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

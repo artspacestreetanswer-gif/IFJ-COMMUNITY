@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="IFJ FOR HUMANITY — infrastruktur digital untuk keadilan, komunitas, dan akuntabilitas publik.">
+<title>IFJ FOR HUMANITY</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#333;--red:#e23b48;--muted:#aaa;--white:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 system-ui, sans-serif}
+a{color:#ff727b}header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--red)}
+nav{display:flex;gap:14px;flex-wrap:wrap}nav a{font-size:14px;text-decoration:none;color:var(--white)}
+main{max-width:1100px;margin:auto;padding:28px 5% 70px}
+.hero{padding:65px 0 45px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--red);font-weight:800;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,8vw,76px);line-height:1.02;margin:12px 0}
+h2{font-size:26px;margin:0 0 14px}h3{margin:0 0 8px}
+.lead{font-size:19px;max-width:720px;color:#ddd}
+.credit,.muted,small{color:var(--muted)}
+section{padding:35px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:10px}
+.card p{color:#ccc;margin-bottom:0}
+form{display:grid;gap:12px;max-width:720px}
+label{font-size:14px;color:#ddd}
+input,textarea,select{width:100%;padding:13px;background:#0d0d0d;color:white;border:1px solid #444;border-radius:7px;font:inherit}
+textarea{min-height:130px;resize:vertical}
+button{background:var(--red);border:0;color:white;font-weight:800;padding:13px 18px;border-radius:7px;font:inherit;cursor:pointer}
+button.secondary{background:#333}
+.notice{border-left:3px solid var(--red);padding:12px 15px;background:#201719;color:#ddd;margin:15px 0}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;color:#b9f2c5}
+footer{padding:25px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.pill{display:inline-block;border:1px solid #555;padding:3px 9px;border-radius:30px;font-size:12px;color:#ccc}
+@media(max-width:600px){header{align-items:flex-start}.hero{padding-top:42px}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">IFJ <span>FOR HUMANITY</span></div>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#alat">Perangkat</a>
+    <a href="#aduan">Aduan</a>
+    <a href="#publikasi">Publikasi</a>
+    <a href="#direktori">Direktori</a>
+    <a href="/kotak-alat.html">Kotak Alat Warga</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="kicker">INDEPENDENT CIVIC JUSTICE INFRASTRUCTURE</div>
+    <h1>TECHNOLOGY<br>FOR JUSTICE.</h1>
+    <p class="lead">Infrastruktur digital terbuka untuk membantu masyarakat mendokumentasikan persoalan, memahami hak, membangun solidaritas, dan mengawasi akuntabilitas publik.</p>
+    <p class="pill">Technology for Justice. Infrastructure for Humanity.</p>
+    <p class="credit">Diciptakan oleh Drianda Alpha (RIAN) · Street Answer Artspace (SAA) · Sumatera Utara, Indonesia.</p>
+  </div>
+
+  <section id="tentang">
+    <h2>Ruang bersama untuk kerja keadilan</h2>
+    <p>IFJ FOR HUMANITY dikembangkan sebagai perangkat kerja warga, komunitas, aktivis, pendamping, dan organisasi sosial. Platform ini bukan pengganti advokat, lembaga bantuan hukum, pengadilan, atau mekanisme pengaduan resmi.</p>
+    <div class="notice">Versi pengembangan: gunakan hanya data simulasi. Jangan masukkan nama korban, alamat, nomor telepon, identitas, dokumen pribadi, atau bukti sensitif. Sistem keamanan dan tata kelola aduan nyata belum selesai.</div>
+  </section>
+
+  <section id="alat">
+    <h2>Perangkat komunitas</h2>
+    <div class="grid">
+      <div class="card"><h3>Posko Aduan</h3><p>Mencatat ringkasan peristiwa dan menghasilkan kode pelacakan.</p></div>
+      <div class="card"><h3>Bengkel Dokumen Rakyat</h3><p>Menyusun draf kronologi, permohonan informasi, dan surat pengaduan.</p></div>
+      <div class="card"><h3>Arsip Pengetahuan</h3><p>Ruang publikasi panduan, laporan komunitas, dan pendidikan hak.</p></div>
+      <div class="card"><h3>Direktori Bantuan</h3><p>Daftar lembaga yang dapat dihubungi setelah data kontak diverifikasi.</p></div>
+      <div class="card"><h3>Organisasi Komunitas</h3><p>Fondasi untuk agenda, tugas relawan, notulensi, dan kebutuhan bersama.</p></div>
+      <div class="card"><h3>Akuntabilitas Publik</h3><p>Fondasi pemantauan tindak lanjut dan respons lembaga.</p></div>
+    </div>
+  </section>
+
+  <section id="aduan">
+    <h2>Posko Aduan — data uji</h2>
+    <p class="muted">Jangan kirim laporan nyata atau informasi yang dapat mengidentifikasi seseorang pada versi ini.</p>
+    <form id="reportForm">
+      <label>Kategori
+        <select name="category" required>
+          <option value="">Pilih kategori</option>
+          <option value="hak-asasi-manusia">Hak asasi manusia</option>
+          <option value="kekerasan-aparat">Kekerasan aparat</option>
+          <option value="konflik-agraria">Konflik agraria</option>
+          <option value="penggusuran">Penggusuran</option>
+          <option value="hak-pekerja">Hak pekerja</option>
+          <option value="kekerasan-berbasis-gender">Kekerasan berbasis gender</option>
+          <option value="pelayanan-publik">Pelayanan publik</option>
+          <option value="lingkungan">Lingkungan</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+      </label>
+      <label>Judul singkat<input name="title" minlength="5" maxlength="140" required placeholder="Contoh: Simulasi sengketa upah"></label>
+      <label>Wilayah umum<input name="region" maxlength="120" required placeholder="Contoh: Kota / Kabupaten (data simulasi)"></label>
+      <label>Ringkasan kejadian<textarea name="summary" minlength="20" maxlength="3000" required placeholder="Gunakan cerita fiktif. Jangan masukkan nama atau identitas pribadi."></textarea></label>
+      <button type="submit">Kirim data uji</button>
+    </form>
+    <div id="reportResult" class="result" role="status"></div>
+    <hr style="border-color:#333;margin:28px 0">
+    <h3>Lacak aduan</h3>
+    <form id="trackForm">
+      <label>Kode pelacakan<input name="code" required placeholder="IFJ-XXXXXXXXXXXX"></label>
+      <button type="submit" class="secondary">Periksa status</button>
+    </form>
+    <div id="trackResult" class="result" role="status"></div>
+  </section>
+
+  <section id="publikasi">
+    <h2>Publikasi komunitas</h2>
+    <p>Ruang artikel, esai, laporan lapangan, panduan hak, pernyataan sikap, dan pengetahuan warga. Artikel yang tampil di sini harus melalui proses pemeriksaan editorial.</p>
+    <div id="articles" class="grid"><div class="card">Memuat publikasi…</div></div>
+    <p class="muted">Pendaftaran penulis dan pengiriman artikel menunggu integrasi autentikasi serta moderasi.</p>
+  </section>
+
+  <section id="direktori">
+    <h2>Direktori bantuan</h2>
+    <p>Hanya lembaga dengan informasi yang sudah diverifikasi yang akan ditampilkan.</p>
+    <div id="institutions" class="grid"><div class="card">Memuat direktori…</div></div>
+  </section>
+
+  <section id="dokumen">
+    <h2>Bengkel Dokumen Rakyat</h2>
+    <p>Alat lokal sederhana untuk menyusun kerangka kronologi. Periksa fakta dan minta pendamping hukum meninjau sebelum digunakan secara resmi.</p>
+    <form id="docForm">
+      <label>Jenis dokumen
+        <select name="type">
+          <option value="Kronologi Peristiwa">Kronologi Peristiwa</option>
+          <option value="Permohonan Informasi Publik">Permohonan Informasi Publik</option>
+          <option value="Pengaduan Masyarakat">Pengaduan Masyarakat</option>
+          <option value="Permohonan Bantuan Hukum">Permohonan Bantuan Hukum</option>
+        </select>
+      </label>
+      <label>Pokok persoalan<textarea name="issue" required placeholder="Tuliskan pokok persoalan secara faktual."></textarea></label>
+      <label>Urutan kejadian<textarea name="events" required placeholder="Tuliskan tanggal, tempat umum, dan peristiwa. Pisahkan fakta dan dugaan."></textarea></label>
+      <label>Tujuan / permintaan<textarea name="request" required placeholder="Apa tindak lanjut atau bantuan yang dimohonkan?"></textarea></label>
+      <button type="submit">Susun draf</button>
+    </form>
+    <textarea id="docOutput" readonly placeholder="Draf dokumen akan muncul di sini."></textarea>
+    <button id="copyDoc" class="secondary" type="button">Salin draf</button>
+  </section>
+</main>
+<footer>
+  <strong>IFJ FOR HUMANITY</strong><br>
+  Created by Drianda Alpha (RIAN) · Street Answer Artspace (SAA).<br>
+  Independent, community-oriented, open civic technology. Bukan layanan darurat atau pengganti nasihat hukum profesional.
+</footer>
+<script>
+const $ = (s) => document.querySelector(s);
+async function api(path, options={}) {
+  const response = await fetch(path, {
+    headers: {"Content-Type":"application/json"},
+    ...options
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Permintaan gagal.");
+  return data;
+}
+$("#reportForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const output = $("#reportResult");
+  output.textContent = "Mengirim…";
+  const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+  try {
+    const result = await api("/api/reports", {method:"POST", body:JSON.stringify(values)});
+    output.textContent = "Aduan uji diterima.\nKode pelacakan: " + result.tracking_code + "\nSimpan kode ini. " + result.message;
+    event.currentTarget.reset();
+  } catch (error) { output.textContent = error.message; }
+});
+$("#trackForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const output = $("#trackResult");
+  output.textContent = "Memeriksa…";
+  const code = new FormData(event.currentTarget).get("code");
+  try {
+    const result = await api("/api/reports/track", {method:"POST", body:JSON.stringify({code})});
+    const r = result.report;
+    output.textContent = "Judul: " + r.title + "\nKategori: " + r.category + "\nWilayah: " + r.region + "\nStatus: " + r.status + "\nDiterima: " + r.created_at;
+  } catch (error) { output.textContent = error.message; }
+});
+function makeCard(title, description, extra="") {
+  const card = document.createElement("article");
+  card.className = "card";
+  const h = document.createElement("h3");
+  h.textContent = title || "Tanpa judul";
+  const p = document.createElement("p");
+  p.textContent = description || "";
+  card.append(h,p);
+  if (extra) {
+    const small = document.createElement("small");
+    small.textContent = extra;
+    card.append(small);
+  }
+  return card;
+}
+async function loadPublicData() {
+  try {
+    const data = await api("/api/articles");
+    const root = $("#articles");
+    root.replaceChildren();
+    if (!data.articles.length) root.append(makeCard("Belum ada publikasi", "Artikel komunitas akan muncul setelah proses editorial tersedia."));
+    data.articles.forEach(a => root.append(makeCard(a.title, a.summary, "Oleh " + a.author_name)));
+  } catch { $("#articles").textContent = "Publikasi belum dapat dimuat."; }
+  try {
+    const data = await api("/api/institutions");
+    const root = $("#institutions");
+    root.replaceChildren();
+    if (!data.institutions.length) root.append(makeCard("Direktori sedang disiapkan", "Kontak lembaga akan ditampilkan setelah identitas dan informasinya diverifikasi."));
+    data.institutions.forEach(i => {
+      const card = makeCard(i.name, i.description, i.institution_type + " · " + i.region);
+      if (i.contact_url) {
+        const a = document.createElement("a");
+        a.href = i.contact_url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "Situs / kontak resmi";
+        card.append(a);
+      }
+      root.append(card);
+    });
+  } catch { $("#institutions").textContent = "Direktori belum dapat dimuat."; }
+}
+$("#docForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const v = Object.fromEntries(new FormData(event.currentTarget).entries());
+  $("#docOutput").value =
+`${v.type.toUpperCase()}
+
+I. POKOK PERSOALAN
+${v.issue}
+
+II. URAIAN / URUTAN KEJADIAN
+${v.events}
+
+III. TUJUAN DAN PERMOHONAN
+${v.request}
+
+Catatan:
+Dokumen ini merupakan draf awal. Periksa kebenaran fakta, tanggal, dasar hukum, dan kelengkapan sebelum ditandatangani atau disampaikan.`;
+});
+$("#copyDoc").addEventListener("click", async () => {
+  const value = $("#docOutput").value;
+  if (!value) return alert("Buat draf terlebih dahulu.");
+  try { await navigator.clipboard.writeText(value); alert("Draf disalin."); }
+  catch { $("#docOutput").select(); alert("Pilih dan salin teks secara manual."); }
+});
+loadPublicData();
+</script>
+</body>
+</html>

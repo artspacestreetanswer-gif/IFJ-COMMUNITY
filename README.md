@@ -1,34 +1,46 @@
-# IFJ FOR HUMANITY
+# IFJ FOR HUMANITY — IFJ Community Module
 
 **Technology for Justice. Infrastructure for Humanity.**
 
-Independent Civic Justice Infrastructure — open-source civic technology for communities, activism, human rights documentation, public knowledge, and accountability.
+Independent Civic Justice Infrastructure for communities, activism, human-rights documentation, public knowledge, and accountability.
 
 Created by **Drianda Alpha (RIAN)**  
 Creative & Development Organization: **Street Answer Artspace (SAA)**  
 Origin: North Sumatra, Indonesia.
 
-## Current foundation
+## Target architecture
 
-- Cloudflare Workers API
-- Cloudflare D1 database
-- Static public portal
-- Test-only complaint intake and tracking code
-- Public article and verified institution read endpoints
-- Local document drafting tool
+IFJ Community is developed in this repository as an independently maintained module. It is intended to run inside the central IFJ FOR HUMANITY website at **`/community`**.
+
+- The central IFJ website is the only public website and deployment.
+- This repository remains the independent source repository for the Community module.
+- Community data remains in its own Supabase project: `ruqomiqjvuwhkpiaalgu`.
+- Community database tables use the `community_*` prefix and remain separate from IFJ Core data.
+- No standalone Community website, domain, Cloudflare Worker, or deployment is part of the target architecture.
+
+See [Central Integration Contract](docs/CENTRAL_INTEGRATION.md) and [module manifest](module/manifest.json).
+
+## Database
+
+The dedicated Supabase schema is provided at:
+
+`database/supabase/001_community_schema.sql`
+
+Apply it only to the Community Supabase project, not to the IFJ Core database. The migration enables Row Level Security. Public access is limited to verified/active institutions and published articles. Reports and audit events have no public policies.
+
+Required server environment variables are documented in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md). Never put a Supabase service-role key in browser code or this repository.
+
+## Legacy development scaffold
+
+The initial experimental prototype includes a Cloudflare Worker and D1 configuration (`src/index.ts`, `wrangler.toml`, and `database/schema.sql`). This is retained as historical development material and is **not** the target production deployment architecture. Do not create a separate Worker or D1 database for the intended central-module integration.
+
+The current complaint intake prototype is not a secure reporting channel. Do not submit real complaints, personal data, victim identities, exact addresses, private documents, or evidence.
 
 ## Development status
 
-Experimental foundation. Authentication, contributor registration, editorial dashboard, evidence storage, referral workflows, community task management, rate limiting, abuse protection, and production security controls are not yet implemented.
+The module integration contract and isolated Supabase schema are prepared. The central production route and server adapter have not yet been installed or tested because the central repository is not currently accessible to the connected GitHub integration. The module must not be described as live until the central integration is completed and deployed.
 
-**Do not use this version for real or sensitive complaints.** Do not submit personal data, victim identities, exact addresses, private documents, or evidence. The current complaint endpoint is a development demonstration, not a secure reporting channel.
-
-## Run / deploy
-
-1. Create a Cloudflare D1 database named `ifj-community-db`.
-2. Put its database ID in `wrangler.toml`.
-3. Apply `database/schema.sql` to the database.
-4. Connect this GitHub repository to Cloudflare Workers & Pages, or deploy with Wrangler from a supported environment.
+Authentication, secure complaint intake, contributor registration, editorial dashboard, evidence storage, referral workflows, community task management, rate limiting, and production security controls require further implementation and review.
 
 ## Project principles
 

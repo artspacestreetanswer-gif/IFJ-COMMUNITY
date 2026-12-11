@@ -1,0 +1,35 @@
+{
+  "id": "ifj-community",
+  "name": "IFJ Community",
+  "version": "0.1.0",
+  "publisher": "Street Answer Artspace",
+  "creator": "Drianda Alpha (RIAN)",
+  "mountPath": "/community",
+  "publicRoutes": [
+    "/community",
+    "/community/aduan",
+    "/community/arsip",
+    "/community/direktori",
+    "/community/intelligence",
+    "/community/kotak-alat"
+  ],
+  "apiBasePath": "/api/community",
+  "database": {
+    "provider": "Supabase",
+    "projectRef": "ruqomiqjvuwhkpiaalgu",
+    "isolatedFromCore": true,
+    "schemaPrefix": "community_",
+    "migration": "database/supabase/001_community_schema.sql"
+  },
+  "deployment": {
+    "standalone": false,
+    "hostedBy": "IFJ Core",
+    "requiresSeparateWebsite": false
+  },
+  "security": {
+    "publicComplaintInsert": false,
+    "publicComplaintRead": false,
+    "serviceRoleInBrowser": false,
+    "requiresServerSideIntake": true
+  }
+}

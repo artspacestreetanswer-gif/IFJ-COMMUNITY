@@ -12,7 +12,8 @@
     "/community/direktori",
     "/community/intelligence",
     "/community/kotak-alat",
-    "/community/organisasi"
+    "/community/organisasi",
+    "/community/osint"
   ],
   "apiBasePath": "/api/community",
   "database": {
@@ -44,7 +45,8 @@
     "/community/direktori": "/community/index.html#direktori",
     "/community/intelligence": "/community/intelligence.html",
     "/community/kotak-alat": "/community/kotak-alat.html",
-    "/community/organisasi": "/community/organisasi.html"
+    "/community/organisasi": "/community/organisasi.html",
+    "/community/osint": "/community/osint-recon.html"
   },
   "apiRoutes": {
     "GET /api/community/institutions": "src/community/http.mjs",
@@ -60,6 +62,7 @@
   "features": [
     "local-first community task board",
     "community events planner",
-    "mutual-aid needs and offers register"
+    "mutual-aid needs and offers register",
+    "local-first OSINT recon: file SHA-256 and public-source search links"
   ]
 }

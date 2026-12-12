@@ -6,6 +6,7 @@ import { Script } from "node:vm";
 const pages = [
   "public/community/index.html",
   "public/community/intelligence.html",
+  "public/community/osint-recon.html",
   "public/community/kotak-alat.html",
   "public/community/organisasi.html"
 ];
@@ -36,4 +37,15 @@ test("Community demo does not submit complaint or tracking forms to an API", asy
   assert.match(html, /Posko Aduan belum aktif/);
   assert.match(html, /Pelacakan aduan belum aktif/);
   assert.doesNotMatch(html, /api\("\/api\/community\/reports/);
+});
+
+test("OSINT Recon is local-first and does not expose a generic proxy", async () => {
+  const html = await readFile(new URL("../public/community/osint-recon.html", import.meta.url), "utf8");
+  assert.match(html, /crypto\.subtle\.digest\("SHA-256"/);
+  assert.match(html, /MAX_FILE_BYTES=25\*1024\*1024/);
+  assert.match(html, /noopener noreferrer/);
+  assert.match(html, /URLScan/);
+  assert.match(html, /crt\.sh/);
+  assert.doesNotMatch(html, /fetch\s*\(/);
+  assert.doesNotMatch(html, /\/api\/proxy/);
 });

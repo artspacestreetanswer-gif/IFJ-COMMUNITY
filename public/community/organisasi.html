@@ -120,12 +120,42 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--muted);font-
 <script>
 "use strict";
 const KEY="ifj-community-board-v1";
+const MAX_IMPORT_BYTES=1024*1024;
 const emptyState=()=>({tasks:[],events:[],resources:[]});
-function loadState(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(!x||typeof x!=="object")return emptyState();return{tasks:Array.isArray(x.tasks)?x.tasks:[],events:Array.isArray(x.events)?x.events:[],resources:Array.isArray(x.resources)?x.resources:[]};}catch{return emptyState();}}
-let state=loadState();
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render();}
-function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function validText(value,max=500){return typeof value==="string"&&value.length<=max;}
+function validRecord(kind,x){
+ if(!x||typeof x!=="object"||Array.isArray(x)||!validText(x.id,100))return false;
+ if(kind==="tasks")return validText(x.title,100)&&validText(x.category,40)&&validText(x.owner||"",60)&&validText(x.due||"",10)&&["todo","doing","done"].includes(x.status)&&validText(x.notes||"",500);
+ if(kind==="events")return validText(x.title,100)&&validText(x.date,10)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&validText(x.place||"",100)&&validText(x.notes||"",400);
+ return ["need","offer"].includes(x.kind)&&validText(x.item,100)&&validText(x.region||"",100)&&["open","matched","closed"].includes(x.status);
+}
+function validateState(data){
+ if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Data cadangan tidak valid.");
+ const next=emptyState();
+ for(const key of Object.keys(next)){
+  if(!Array.isArray(data[key])||data[key].length>1000||!data[key].every(x=>validRecord(key,x)))throw new Error("Daftar "+key+" tidak valid atau terlalu besar.");
+  next[key]=data[key].map(x=>({...x}));
+ }
+ return next;
+}
+function loadState(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return emptyState();
+  return validateState(JSON.parse(raw));
+ }catch(error){
+  const status=$("backupStatus");
+  if(status)status.textContent="Data lokal tidak dapat dibaca: "+error.message+". Ekspor atau hapus data setelah memeriksa.";
+  return emptyState();
+ }
+}
+let state=loadState();
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));render();return true;}
+ catch(error){$("backupStatus").textContent="Penyimpanan gagal: "+error.message+". Ruang penyimpanan mungkin penuh atau diblokir.";render();return false;}
+}
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e;}
 function addItem(root,title,meta,notes,onDelete){
  const wrap=node("article","item");wrap.append(node("h3","",title),node("div","meta",meta));
  if(notes)wrap.append(node("p","",notes));
@@ -134,21 +164,46 @@ function addItem(root,title,meta,notes,onDelete){
 function render(){
  const tasks=$("tasks");tasks.replaceChildren();
  if(!state.tasks.length)tasks.append(node("div","empty","Belum ada tugas. Tambahkan tugas pertama."));
- state.tasks.forEach((x,i)=>addItem(tasks,x.title,x.category+" · "+(x.owner||"Belum ditentukan")+" · "+(x.due||"Tanpa tenggat")+" · "+({todo:"Belum dimulai",doing:"Sedang berjalan",done:"Selesai"}[x.status]||x.status),x.notes,()=>{state.tasks.splice(i,1);save();}));
+ state.tasks.forEach((x,i)=>addItem(tasks,x.title,x.category+" · "+(x.owner||"Belum ditentukan")+" · "+(x.due||"Tanpa tenggat")+" · "+({todo:"Belum dimulai",doing:"Sedang berjalan",done:"Selesai"}[x.status]),x.notes,()=>{state.tasks.splice(i,1);save();}));
  const events=$("events");events.replaceChildren();
  if(!state.events.length)events.append(node("div","empty","Belum ada agenda yang dicatat."));
  [...state.events].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>addItem(events,x.title,x.date+" · "+(x.place||"Lokasi belum ditentukan"),x.notes,()=>{state.events=state.events.filter(y=>y.id!==x.id);save();}));
  const resources=$("resources");resources.replaceChildren();
  if(!state.resources.length)resources.append(node("div","empty","Belum ada kebutuhan atau tawaran dicatat."));
- state.resources.forEach(x=>addItem(resources,(x.kind==="need"?"DIBUTUHKAN: ":"DITAWARKAN: ")+x.item,(x.region||"Wilayah belum ditentukan")+" · "+({open:"Terbuka",matched:"Sudah terhubung",closed:"Ditutup"}[x.status]||x.status),"",()=>{state.resources=state.resources.filter(y=>y.id!==x.id);save();}));
+ state.resources.forEach(x=>addItem(resources,(x.kind==="need"?"DIBUTUHKAN: ":"DITAWARKAN: ")+x.item,(x.region||"Wilayah belum ditentukan")+" · "+({open:"Terbuka",matched:"Sudah terhubung",closed:"Ditutup"}[x.status]),"",()=>{state.resources=state.resources.filter(y=>y.id!==x.id);save();}));
 }
 function id(){return globalThis.crypto?.randomUUID?.()||("local-"+Date.now()+"-"+Math.random().toString(16).slice(2));}
-$("taskForm").addEventListener("submit",e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.currentTarget));state.tasks.push({...x,id:id()});e.currentTarget.reset();save();});
-$("eventForm").addEventListener("submit",e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.currentTarget));state.events.push({...x,id:id()});e.currentTarget.reset();save();});
-$("resourceForm").addEventListener("submit",e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.currentTarget));state.resources.push({...x,id:id()});e.currentTarget.reset();save();});
-$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({format:"ifj-community-board",version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=node("a");a.href=url;a.download="ifj-community-board-backup.json";a.click();URL.revokeObjectURL(url);$("backupStatus").textContent="Cadangan dibuat. Simpan di tempat aman dan jangan bagikan jika berisi informasi internal."});
-$("importFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>1024*1024)throw new Error("Ukuran file melebihi 1 MB.");const x=JSON.parse(await f.text());if(x.format!=="ifj-community-board"||x.version!==1||!x.data)throw new Error("Format cadangan tidak dikenali.");for(const k of ["tasks","events","resources"]){if(!Array.isArray(x.data[k]))throw new Error("Struktur data tidak valid.");}state={tasks:x.data.tasks,events:x.data.events,resources:x.data.resources};save();$("backupStatus").textContent="Cadangan berhasil diimpor ke perangkat ini.";}catch(err){$("backupStatus").textContent="Impor gagal: "+err.message;}e.target.value="";});
-$("clearBtn").addEventListener("click",()=>{if(!confirm("Hapus seluruh tugas, agenda, dan catatan sumber daya dari browser ini? Tindakan ini tidak dapat dibatalkan."))return;state=emptyState();save();$("backupStatus").textContent="Seluruh data lokal telah dihapus."});
+function formData(form){return Object.fromEntries(new FormData(form).entries());}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const x={...formData(e.currentTarget),id:id()};if(!validRecord("tasks",x)){$("backupStatus").textContent="Tugas tidak valid. Periksa kembali isian.";return;}state.tasks.push(x);e.currentTarget.reset();save();});
+$("eventForm").addEventListener("submit",e=>{e.preventDefault();const x={...formData(e.currentTarget),id:id()};if(!validRecord("events",x)){$("backupStatus").textContent="Agenda tidak valid. Periksa kembali isian.";return;}state.events.push(x);e.currentTarget.reset();save();});
+$("resourceForm").addEventListener("submit",e=>{e.preventDefault();const x={...formData(e.currentTarget),id:id()};if(!validRecord("resources",x)){$("backupStatus").textContent="Catatan sumber daya tidak valid. Periksa kembali isian.";return;}state.resources.push(x);e.currentTarget.reset();save();});
+$("exportBtn").addEventListener("click",()=>{
+ try{
+  const blob=new Blob([JSON.stringify({format:"ifj-community-board",version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=node("a");a.href=url;a.download="ifj-community-board-backup.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("backupStatus").textContent="Cadangan dibuat. Simpan di tempat aman dan jangan bagikan jika berisi informasi internal.";
+ }catch(error){$("backupStatus").textContent="Ekspor gagal: "+error.message;}
+});
+$("importFile").addEventListener("change",async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{
+  if(f.size>MAX_IMPORT_BYTES)throw new Error("Ukuran file melebihi 1 MB.");
+  const x=JSON.parse(await f.text());
+  if(x.format!=="ifj-community-board"||x.version!==1)throw new Error("Format atau versi cadangan tidak dikenali.");
+  const imported=validateState(x.data);
+  state=imported;
+  if(save())$("backupStatus").textContent="Cadangan berhasil diimpor ke perangkat ini.";
+ }catch(error){$("backupStatus").textContent="Impor gagal: "+error.message;}
+ finally{e.target.value="";}
+});
+$("clearBtn").addEventListener("click",()=>{
+ if(!confirm("Hapus seluruh tugas, agenda, dan catatan sumber daya dari browser ini? Tindakan ini tidak dapat dibatalkan."))return;
+ const previous=state;state=emptyState();
+ if(save())$("backupStatus").textContent="Seluruh data lokal telah dihapus.";
+ else state=previous;
+ render();
+});
 render();
 </script>
 </body>

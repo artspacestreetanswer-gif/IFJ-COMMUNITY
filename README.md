@@ -22,11 +22,12 @@ See [Central Integration Contract](docs/CENTRAL_INTEGRATION.md) and [module mani
 
 ## Database
 
-The dedicated Supabase schema is provided at:
+The dedicated Supabase migrations are provided at:
 
-`database/supabase/001_community_schema.sql`
+- `database/supabase/001_community_schema.sql`
+- `database/supabase/002_community_operations.sql`
 
-Apply it only to the Community Supabase project, not to the IFJ Core database. The migration enables Row Level Security. Public access is limited to verified/active institutions and published articles. Reports and audit events have no public policies.
+Apply them in numeric order only to the Community Supabase project, not to the IFJ Core database. The migration enables Row Level Security. Public access is limited to verified/active institutions and published articles. Reports and audit events have no public policies.
 
 Required server environment variables are documented in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md). Never put a Supabase service-role key in browser code or this repository.
 
@@ -52,7 +53,7 @@ Authentication, secure complaint intake, contributor registration, editorial das
 
 ## Module package and quality checks
 
-Copy-ready assets for the future Core mount live in `public/community/`, including a local-first organizing and solidarity workspace (`organisasi.html`). Friendly URL-to-file mapping is recorded in `module/manifest.json`.
+Copy-ready assets for the future Core mount live in `public/community/`, including a local-first organizing and solidarity workspace (`organisasi.html`). A separate schema migration defines the future shared organization/project/task/event/mutual-aid directory; the current browser tool does not sync those records. Friendly URL-to-file mapping is recorded in `module/manifest.json`.
 
 The server-only, read-only Supabase adapter and same-origin API handler are in `src/community/`. They use the dedicated Community Supabase project and never expose a service-role key. Complaint intake and tracking remain disabled.
 

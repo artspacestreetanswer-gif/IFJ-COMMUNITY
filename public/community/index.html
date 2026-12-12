@@ -200,12 +200,19 @@ async function loadPublicData() {
     data.institutions.forEach(i => {
       const card = makeCard(i.name, i.description, i.institution_type + " · " + i.region);
       if (i.contact_url) {
-        const a = document.createElement("a");
-        a.href = i.contact_url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "Situs / kontak resmi";
-        card.append(a);
+        try {
+          const contactUrl = new URL(i.contact_url);
+          if (contactUrl.protocol === "https:") {
+            const a = document.createElement("a");
+            a.href = contactUrl.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "Situs / kontak resmi";
+            card.append(a);
+          }
+        } catch {
+          // Ignore malformed contact URLs from directory records.
+        }
       }
       root.append(card);
     });

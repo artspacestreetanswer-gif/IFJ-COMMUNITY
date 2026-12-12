@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Papan kerja lokal untuk agenda, tugas, dan kebutuhan komunitas — IFJ Community.">
+<title>Organisasi & Solidaritas — IFJ Community</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#343434;--red:#e23b48;--muted:#aaa;--white:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 system-ui,sans-serif}
+a{color:#ff858c}header{padding:17px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;color:white;font-size:14px}
+main{max-width:1100px;margin:auto;padding:28px 5% 70px}.kicker{font-size:12px;letter-spacing:2px;color:var(--red);font-weight:800}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.04;margin:12px 0}h2{font-size:23px;margin:0 0 12px}h3{font-size:17px;margin:0 0 5px}
+p{color:#ccc}.muted,small{color:var(--muted)}section{padding:26px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px}
+form{display:grid;gap:10px}label{font-size:14px;color:#ddd}
+input,textarea,select{width:100%;padding:11px;background:#0b0b0b;color:white;border:1px solid #444;border-radius:7px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{background:var(--red);border:0;color:white;padding:10px 14px;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#333}button.danger{background:#682b31}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.notice{border-left:3px solid var(--red);background:#211719;padding:12px 15px;margin:18px 0;color:#ddd}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
+.meta{font-size:12px;color:var(--muted)}.empty{padding:16px;border:1px dashed #555;border-radius:8px;color:var(--muted)}
+footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:600px){header{align-items:flex-start}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">IFJ <span style="color:#e23b48">COMMUNITY</span></div>
+ <nav><a href="/community">Beranda</a><a href="/community/intelligence">Intelligence</a><a href="/community/kotak-alat">Kotak Alat</a></nav>
+</header>
+<main>
+ <a href="/community">← Kembali ke Community</a>
+ <div class="kicker">COMMUNITY ORGANIZING · MUTUAL AID · DIY INFRASTRUCTURE</div>
+ <h1>ORGANISASI &<br>SOLIDARITAS.</h1>
+ <p>Ruang kerja sederhana untuk menyusun tugas, agenda, dan kebutuhan kolektif. Dirancang agar bisa dipakai dari perangkat sendiri tanpa akun atau layanan berbayar.</p>
+ <div class="notice"><strong>Penyimpanan lokal di perangkat ini.</strong> Data tidak dikirim ke IFJ atau server mana pun. Jangan simpan identitas korban, alamat rumah, nomor telepon, detail kasus, kata sandi, atau informasi sensitif. Data dapat hilang jika browser dibersihkan. Ekspor cadangan secara berkala.</div>
+
+ <section>
+  <h2>01 · Papan kerja kolektif</h2>
+  <div class="grid">
+   <div class="panel">
+    <h3>Tambah tugas / aksi</h3>
+    <form id="taskForm">
+     <label>Nama tugas<input name="title" maxlength="100" required placeholder="Contoh: siapkan dapur solidaritas"></label>
+     <label>Bidang<select name="category"><option>Logistik</option><option>Dokumentasi</option><option>Pendidikan</option><option>Advokasi</option><option>Media</option><option>Dapur kolektif</option><option>Lainnya</option></select></label>
+     <label>Penanggung jawab berbasis peran<input name="owner" maxlength="60" placeholder="Contoh: tim logistik (hindari nama pribadi)"></label>
+     <label>Tenggat<input name="due" type="date"></label>
+     <label>Status<select name="status"><option value="todo">Belum dimulai</option><option value="doing">Sedang berjalan</option><option value="done">Selesai</option></select></label>
+     <label>Catatan umum<textarea name="notes" maxlength="500" placeholder="Catatan yang tidak memuat data pribadi atau kasus sensitif."></textarea></label>
+     <button type="submit">Tambah ke papan kerja</button>
+    </form>
+   </div>
+   <div class="panel">
+    <h3>Daftar tugas</h3>
+    <p class="muted">Tugas tersimpan hanya pada browser dan perangkat ini.</p>
+    <div id="tasks" aria-live="polite" class="empty">Belum ada tugas. Tambahkan tugas pertama.</div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>02 · Agenda komunitas</h2>
+  <div class="grid">
+   <div class="panel">
+    <h3>Tambah agenda</h3>
+    <form id="eventForm">
+     <label>Nama kegiatan<input name="title" maxlength="100" required placeholder="Contoh: kelas literasi warga"></label>
+     <label>Tanggal<input name="date" type="date" required></label>
+     <label>Lokasi umum<input name="place" maxlength="100" placeholder="Contoh: ruang komunitas / kecamatan"></label>
+     <label>Catatan publik<textarea name="notes" maxlength="400" placeholder="Informasi kegiatan yang aman dibagikan."></textarea></label>
+     <button type="submit">Simpan agenda</button>
+    </form>
+   </div>
+   <div class="panel">
+    <h3>Kalender kegiatan</h3>
+    <div id="events" class="empty">Belum ada agenda yang dicatat.</div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>03 · Peta kebutuhan & sumber daya</h2>
+  <p class="muted">Catat kebutuhan kolektif, bukan permintaan bantuan pribadi. Jangan masukkan nama penerima, nomor kontak, atau alamat spesifik.</p>
+  <div class="grid">
+   <div class="panel">
+    <h3>Catat kebutuhan / tawaran</h3>
+    <form id="resourceForm">
+     <label>Jenis<select name="kind"><option value="need">Kebutuhan komunitas</option><option value="offer">Tawaran solidaritas</option></select></label>
+     <label>Barang / dukungan<input name="item" maxlength="100" required placeholder="Contoh: buku bacaan, alat kebersihan"></label>
+     <label>Wilayah umum<input name="region" maxlength="100" placeholder="Contoh: Medan bagian utara"></label>
+     <label>Status<select name="status"><option value="open">Masih dibutuhkan / tersedia</option><option value="matched">Sudah terhubung</option><option value="closed">Ditutup</option></select></label>
+     <button type="submit">Catat sumber daya</button>
+    </form>
+   </div>
+   <div class="panel">
+    <h3>Daftar solidaritas</h3>
+    <div id="resources" class="empty">Belum ada kebutuhan atau tawaran dicatat.</div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>04 · Cadangan dan kendali data</h2>
+  <p>Ekspor seluruh papan kerja sebagai JSON untuk cadangan. Impor hanya file JSON yang dibuat dari alat ini dan telah diperiksa. Hapus data lokal bila perangkat dipakai bersama.</p>
+  <div class="actions">
+   <button id="exportBtn" type="button">Ekspor cadangan JSON</button>
+   <label class="secondary" style="display:inline-flex;align-items:center;gap:8px;background:#333;padding:10px 14px;border-radius:7px;cursor:pointer">Impor JSON<input id="importFile" type="file" accept="application/json,.json" style="display:none"></label>
+   <button id="clearBtn" class="danger" type="button">Hapus semua data lokal</button>
+  </div>
+  <p id="backupStatus" class="meta" aria-live="polite"></p>
+ </section>
+</main>
+<footer>IFJ FOR HUMANITY · Diciptakan oleh Drianda Alpha (RIAN) · Street Answer Artspace (SAA). Alat lokal, bukan sistem koordinasi multi-pengguna atau penyimpanan perkara.</footer>
+<script>
+"use strict";
+const KEY="ifj-community-board-v1";
+const MAX_IMPORT_BYTES=1024*1024;
+const emptyState=()=>({tasks:[],events:[],resources:[]});
+const $=id=>document.getElementById(id);
+function validText(value,max=500){return typeof value==="string"&&value.length<=max;}
+function validRecord(kind,x){
+ if(!x||typeof x!=="object"||Array.isArray(x)||!validText(x.id,100))return false;
+ if(kind==="tasks")return validText(x.title,100)&&validText(x.category,40)&&validText(x.owner||"",60)&&validText(x.due||"",10)&&["todo","doing","done"].includes(x.status)&&validText(x.notes||"",500);
+ if(kind==="events")return validText(x.title,100)&&validText(x.date,10)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&validText(x.place||"",100)&&validText(x.notes||"",400);
+ return ["need","offer"].includes(x.kind)&&validText(x.item,100)&&validText(x.region||"",100)&&["open","matched","closed"].includes(x.status);
+}
+function validateState(data){
+ if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Data cadangan tidak valid.");
+ const next=emptyState();
+ for(const key of Object.keys(next)){
+  if(!Array.isArray(data[key])||data[key].length>1000||!data[key].every(x=>validRecord(key,x)))throw new Error("Daftar "+key+" tidak valid atau terlalu besar.");
+  next[key]=data[key].map(x=>({...x}));
+ }
+ return next;
+}
+function loadState(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return emptyState();
+  return validateState(JSON.parse(raw));
+ }catch(error){
+  const status=$("backupStatus");
+  if(status)status.textContent="Data lokal tidak dapat dibaca: "+error.message+". Ekspor atau hapus data setelah memeriksa.";
+  return emptyState();
+ }
+}
+let state=loadState();
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));render();return true;}
+ catch(error){$("backupStatus").textContent="Penyimpanan gagal: "+error.message+". Ruang penyimpanan mungkin penuh atau diblokir.";render();return false;}
+}
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e;}
+function addItem(root,title,meta,notes,onDelete){
+ const wrap=node("article","item");wrap.append(node("h3","",title),node("div","meta",meta));
+ if(notes)wrap.append(node("p","",notes));
+ const b=node("button secondary","","Hapus");b.type="button";b.addEventListener("click",onDelete);wrap.append(b);root.append(wrap);
+}
+function render(){
+ const tasks=$("tasks");tasks.replaceChildren();
+ if(!state.tasks.length)tasks.append(node("div","empty","Belum ada tugas. Tambahkan tugas pertama."));
+ state.tasks.forEach((x,i)=>addItem(tasks,x.title,x.category+" · "+(x.owner||"Belum ditentukan")+" · "+(x.due||"Tanpa tenggat")+" · "+({todo:"Belum dimulai",doing:"Sedang berjalan",done:"Selesai"}[x.status]),x.notes,()=>{state.tasks.splice(i,1);save();}));
+ const events=$("events");events.replaceChildren();
+ if(!state.events.length)events.append(node("div","empty","Belum ada agenda yang dicatat."));
+ [...state.events].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>addItem(events,x.title,x.date+" · "+(x.place||"Lokasi belum ditentukan"),x.notes,()=>{state.events=state.events.filter(y=>y.id!==x.id);save();}));
+ const resources=$("resources");resources.replaceChildren();
+ if(!state.resources.length)resources.append(node("div","empty","Belum ada kebutuhan atau tawaran dicatat."));
+ state.resources.forEach(x=>addItem(resources,(x.kind==="need"?"DIBUTUHKAN: ":"DITAWARKAN: ")+x.item,(x.region||"Wilayah belum ditentukan")+" · "+({open:"Terbuka",matched:"Sudah terhubung",closed:"Ditutup"}[x.status]),"",()=>{state.resources=state.resources.filter(y=>y.id!==x.id);save();}));
+}
+function id(){return globalThis.crypto?.randomUUID?.()||("local-"+Date.now()+"-"+Math.random().toString(16).slice(2));}
+function formData(form){return Object.fromEntries(new FormData(form).entries());}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const x={...formData(e.currentTarget),id:id()};if(!validRecord("tasks",x)){$("backupStatus").textContent="Tugas tidak valid. Periksa kembali isian.";return;}state.tasks.push(x);e.currentTarget.reset();save();});
+$("eventForm").addEventListener("submit",e=>{e.preventDefault();const x={...formData(e.currentTarget),id:id()};if(!validRecord("events",x)){$("backupStatus").textContent="Agenda tidak valid. Periksa kembali isian.";return;}state.events.push(x);e.currentTarget.reset();save();});
+$("resourceForm").addEventListener("submit",e=>{e.preventDefault();const x={...formData(e.currentTarget),id:id()};if(!validRecord("resources",x)){$("backupStatus").textContent="Catatan sumber daya tidak valid. Periksa kembali isian.";return;}state.resources.push(x);e.currentTarget.reset();save();});
+$("exportBtn").addEventListener("click",()=>{
+ try{
+  const blob=new Blob([JSON.stringify({format:"ifj-community-board",version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=node("a");a.href=url;a.download="ifj-community-board-backup.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("backupStatus").textContent="Cadangan dibuat. Simpan di tempat aman dan jangan bagikan jika berisi informasi internal.";
+ }catch(error){$("backupStatus").textContent="Ekspor gagal: "+error.message;}
+});
+$("importFile").addEventListener("change",async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{
+  if(f.size>MAX_IMPORT_BYTES)throw new Error("Ukuran file melebihi 1 MB.");
+  const x=JSON.parse(await f.text());
+  if(x.format!=="ifj-community-board"||x.version!==1)throw new Error("Format atau versi cadangan tidak dikenali.");
+  const imported=validateState(x.data);
+  state=imported;
+  if(save())$("backupStatus").textContent="Cadangan berhasil diimpor ke perangkat ini.";
+ }catch(error){$("backupStatus").textContent="Impor gagal: "+error.message;}
+ finally{e.target.value="";}
+});
+$("clearBtn").addEventListener("click",()=>{
+ if(!confirm("Hapus seluruh tugas, agenda, dan catatan sumber daya dari browser ini? Tindakan ini tidak dapat dibatalkan."))return;
+ const previous=state;state=emptyState();
+ if(save())$("backupStatus").textContent="Seluruh data lokal telah dihapus.";
+ else state=previous;
+ render();
+});
+render();
+</script>
+</body>
+</html>

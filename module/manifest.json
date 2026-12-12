@@ -1,0 +1,90 @@
+{
+  "id": "ifj-community",
+  "name": "IFJ Community",
+  "version": "0.1.0",
+  "publisher": "Street Answer Artspace",
+  "creator": "Drianda Alpha (RIAN)",
+  "mountPath": "/community",
+  "publicRoutes": [
+    "/community",
+    "/community/aduan",
+    "/community/arsip",
+    "/community/direktori",
+    "/community/intelligence",
+    "/community/kotak-alat",
+    "/community/organisasi",
+    "/community/osint",
+    "/community/uruswarga"
+  ],
+  "apiBasePath": "/api/community",
+  "database": {
+    "provider": "Supabase",
+    "projectRef": "ruqomiqjvuwhkpiaalgu",
+    "isolatedFromCore": true,
+    "schemaPrefix": "community_",
+    "migration": "database/supabase/001_community_schema.sql",
+    "migrations": [
+      "database/supabase/001_community_schema.sql",
+      "database/supabase/002_community_operations.sql"
+    ]
+  },
+  "deployment": {
+    "modes": [
+      "standalone-cloudflare-worker",
+      "mounted-ifj-core-module"
+    ],
+    "standalone": {
+      "supported": true,
+      "adapter": "src/community/standalone-worker.mjs",
+      "config": "wrangler.toml",
+      "status": "staging-validation-pending"
+    },
+    "mountedModule": {
+      "supported": true,
+      "mountPath": "/community",
+      "apiBasePath": "/api/community",
+      "status": "requires-core-integration"
+    },
+    "databaseIndependent": true
+  },
+  "security": {
+    "publicComplaintInsert": false,
+    "publicComplaintRead": false,
+    "serviceRoleInBrowser": false,
+    "requiresServerSideIntake": true,
+    "independentPublicUtility": true,
+    "noGovernmentSurveillance": true,
+    "noDocumentForgery": true
+  },
+  "routeAssets": {
+    "/community": "/community/index.html",
+    "/community/aduan": "/community/index.html#aduan",
+    "/community/arsip": "/community/index.html#publikasi",
+    "/community/direktori": "/community/index.html#direktori",
+    "/community/intelligence": "/community/intelligence.html",
+    "/community/kotak-alat": "/community/kotak-alat.html",
+    "/community/organisasi": "/community/organisasi.html",
+    "/community/osint": "/community/osint-recon.html",
+    "/community/uruswarga": "/community/uruswarga.html"
+  },
+  "apiRoutes": {
+    "GET /api/community/institutions": "src/community/http.mjs",
+    "GET /api/community/articles": "src/community/http.mjs",
+    "POST /api/community/reports": "disabled-until-security-gate",
+    "POST /api/community/reports/track": "disabled-until-security-gate",
+    "GET /api/community/organizations": "src/community/http.mjs",
+    "GET /api/community/projects": "src/community/http.mjs",
+    "GET /api/community/tasks": "src/community/http.mjs",
+    "GET /api/community/events": "src/community/http.mjs",
+    "GET /api/community/resources": "src/community/http.mjs"
+  },
+  "features": [
+    "local-first community task board",
+    "community events planner",
+    "mutual-aid needs and offers register",
+    "local-first OSINT recon: file SHA-256 and public-source search links"
+  ],
+  "comingSoon": [
+    "UrusWarga — Jembatan Independen Layanan Publik"
+  ]
+}

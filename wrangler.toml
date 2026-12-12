@@ -1,17 +1,15 @@
-name = "ifj-for-humanity"
-main = "src/index.ts"
+# IFJ Community standalone deployment.
+# This is intentionally separate from the legacy D1 prototype in src/index.ts.
+name = "ifj-community-standalone"
+main = "src/community/standalone-worker.mjs"
 compatibility_date = "2026-12-10"
+workers_dev = true
 
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*"]
-
-[[d1_databases]]
-binding = "DB"
-database_name = "ifj-community-db"
-database_id = "PASTE_DATABASE_ID_HERE"
+run_worker_first = ["/*"]
 
 [vars]
-APP_NAME = "IFJ FOR HUMANITY"
-APP_ENV = "development"
+APP_ENV = "production"
+APP_NAME = "IFJ Community"

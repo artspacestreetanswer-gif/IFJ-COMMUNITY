@@ -1,87 +1,62 @@
 # IFJ Community — Dual Hosting Architecture
 
-**Status:** implementation specification; not yet deploy-ready.
+**Status:** standalone adapter and automated route tests implemented; Cloudflare staging validation pending. Mounted Core integration remains a separate reviewed change.
 **Owner:** Drianda Alpha (RIAN) · Street Answer Artspace (SAA)
 
 ## Goal
 
-Maintain one Community codebase with two supported installation modes:
+Maintain one Community codebase with two installation modes: standalone hosting with its own hostname, and a mounted module inside IFJ Core at `/community/*`. Both modes share feature code, API handler, security boundaries, and the dedicated Community Supabase database.
 
-1. **Standalone:** deploy the Community site independently, with its own hostname and its own Community Supabase project.
-2. **Mounted module:** install the same Community assets and API adapter under `/community/*` and `/api/community/*` on the existing IFJ Core website.
+## Runtime
 
-The two modes must share feature code, security boundaries, database schema, and tests. Only the route base and hosting adapter may differ.
+- Static UI: `public/community/`.
+- Route contract: `module/manifest.json`.
+- Server-side read-only data adapter: `src/community/public-data.mjs`.
+- Shared API handler: `src/community/http.mjs`.
+- Standalone Worker: `src/community/standalone-worker.mjs`.
+- Standalone Wrangler config: `wrangler.toml`.
+- No D1 binding; the historical D1 prototype is not a fallback.
+- Only `IFJ_COMMUNITY_SUPABASE_URL` and `IFJ_COMMUNITY_SUPABASE_ANON_KEY` are required by the current read-only adapter.
 
-## Runtime design
+## Standalone mode
 
-### Shared application layer
+The Worker serves the Community static assets, maps root and friendly routes, delegates only `/api/community/*` to the shared handler, and returns 404 for unrelated legacy API paths. Report intake and tracking remain 503-disabled. Baseline security headers are added to Worker responses.
 
-- Static UI assets in `public/community/`.
-- Friendly route declarations in `module/manifest.json`.
-- Server-side, read-only Supabase adapter in `src/community/public-data.mjs`.
-- Same-origin API handler in `src/community/http.mjs`.
-- Dedicated Community Supabase project; never reuse Core tables.
-- No service-role key in browser code, static assets, or public repository files.
+Run locally with `npx wrangler dev`. Configure the two Community Supabase values as Worker secrets before staging. A real staging deployment and browser smoke tests remain outstanding.
 
-### Standalone adapter
+## Mounted IFJ Core mode
 
-Create a dedicated Community Worker entrypoint and Wrangler configuration. It must:
-
-- Serve `/community/*` assets and map `/` to the Community home page.
-- Provide friendly routes for Intelligence, Kotak Alat, Organisasi, OSINT, and other published pages.
-- Mount the shared handler at `/api/community/*`.
-- Return 404 for unknown API routes.
-- Never route legacy `/api/reports` or `/api/reports/track` to the old D1 prototype.
-- Use only the Community Supabase environment variables.
-- Have no D1 binding and no dependency on the legacy Core Worker.
-
-### IFJ Core module adapter
-
-The Core server imports `handleCommunityApi` and delegates only `/api/community/*` to it. Core routing serves the Community static assets at `/community/*`. The handler returns `null` for paths it does not own so existing Core routes remain in control.
-
-The Core repository must be changed only in a separately reviewed integration change. This Community repository does not deploy or modify Core.
+The Core server imports `handleCommunityApi` and delegates only `/api/community/*`. Core static routing serves Community assets at `/community/*`. Core's existing routes, APIs, database, and authentication must remain unchanged. This repository does not alter or deploy Core.
 
 ## Route contract
 
-| Purpose | Standalone | Mounted module |
+| Purpose | Standalone | Mounted |
 |---|---|---|
-| Home | `/` and `/community` | `/community` |
+| Home | `/`, `/community` | `/community` |
 | Intelligence | `/intelligence` | `/community/intelligence` |
 | Kotak Alat | `/kotak-alat` | `/community/kotak-alat` |
 | Organisasi | `/organisasi` | `/community/organisasi` |
 | OSINT | `/osint` | `/community/osint` |
 | API | `/api/community/*` | `/api/community/*` |
 
-All route mappings must support direct navigation and refresh, not only in-app links.
+Other published module paths, including UrusWarga Coming Soon, are listed in `module/manifest.json`.
 
-## Data and security rules
+## Data and safety
 
-- Both modes use the same dedicated Community Supabase project and schema.
-- Public API access is read-only and governed by Supabase RLS.
-- Complaint intake and tracking remain disabled until a reviewed server-side workflow exists.
-- The legacy D1 prototype is not a fallback data source.
-- No private report, evidence, or personal information may be exposed through public API routes.
-- Do not publish service-role keys. The anon/publishable key is used only server-side by the current adapter.
-- No government surveillance, covert tracking, profiling, impersonation, forgery, or claims of official authority.
+- Both modes use the isolated Community Supabase project and `community_*` tables.
+- Public API reads are governed by RLS.
+- Complaint intake/tracking remain disabled; no public report data access.
+- Never expose service-role credentials. The current adapter uses the anon/publishable key server-side.
+- No surveillance, covert tracking, profiling, impersonation, forgery, or claims of official authority.
 
-## Deployment targets
+## Acceptance gates
 
-- **Standalone primary target:** Cloudflare Workers with static assets and the dedicated Community Worker entrypoint.
-- **Module target:** existing IFJ Core hosting runtime, through its existing worker/router and static asset configuration.
-- A generic static-only host is not a complete deployment target because the Community API requires a server runtime. Static preview may be offered separately, with API-dependent data clearly unavailable.
+1. Root and all friendly routes load and survive direct refresh.
+2. Mounted route tests prove Core homepage and unrelated routes remain unaffected.
+3. Only declared `/api/community/*` endpoints are exposed; legacy `/api/reports*` remains unavailable.
+4. Missing Supabase configuration returns a safe unavailable response.
+5. RLS is verified against the dedicated Community project.
+6. No secret appears in browser assets or responses.
+7. CI and staging smoke tests pass before production use.
 
-## Required acceptance tests
-
-1. Standalone root and every friendly route return the intended page.
-2. Mounted routes preserve the Core homepage and unrelated Core routes.
-3. Direct refresh on every nested route works in both modes.
-4. `/api/community/*` serves only declared Community endpoints.
-5. `/api/reports` and `/api/reports/track` never activate the legacy D1 intake.
-6. Missing Supabase configuration produces a safe, understandable unavailable response; it does not crash the site.
-7. Public data remains restricted by RLS; no service-role key appears in client assets or build output.
-8. CI runs syntax, unit, route-contract, and security-boundary tests.
-9. Deploy to a non-production staging target and smoke-test before any production integration.
-
-## Current limitations
-
-This document specifies the target architecture. It does not mean standalone deployment is already implemented, that the Community database migrations have been applied, or that the module is live on IFJ Core. Those steps require implementation, review, and explicit deployment approval.
+Implementation in this repository is not proof of a live deployment. Database migrations, staging deployment, and Core integration require separate review and approval.

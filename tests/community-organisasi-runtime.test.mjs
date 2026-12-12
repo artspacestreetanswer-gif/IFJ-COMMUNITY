@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 
 const html = await readFile(new URL("../public/community/organisasi.html", import.meta.url), "utf8");
-const script = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].at(-1)?.[1];
+const script = html.split("<script>").at(-1)?.split("</script>")[0];
 assert.ok(script, "organisasi page should have a runtime script");
 
 class Element {

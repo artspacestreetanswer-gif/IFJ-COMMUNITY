@@ -49,3 +49,25 @@ test("does not expose provider response details on errors", async () => {
     return true;
   });
 });
+
+test("exposes only approved public operations collections with bounded queries", async () => {
+  const seen = [];
+  const client = createCommunityPublicDataClient(env, async (url) => {
+    seen.push(new URL(url));
+    return new Response("[]", { status: 200 });
+  });
+  await client.listVerifiedOrganizations();
+  await client.listPublicProjects();
+  await client.listOpenTasks();
+  await client.listPublishedEvents();
+  await client.listOpenResources();
+  assert.deepEqual(seen.map(x => x.pathname.split("/").pop()), [
+    "community_organizations", "community_projects", "community_tasks",
+    "community_events", "community_resource_posts"
+  ]);
+  assert.equal(seen[0].searchParams.get("verification_status"), "eq.verified");
+  assert.equal(seen[1].searchParams.get("status"), "in.(active,completed)");
+  assert.equal(seen[2].searchParams.get("status"), "in.(open,in_progress)");
+  assert.equal(seen[3].searchParams.get("status"), "eq.published");
+  assert.equal(seen[4].searchParams.get("status"), "eq.open");
+});

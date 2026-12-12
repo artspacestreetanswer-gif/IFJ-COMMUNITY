@@ -49,10 +49,11 @@ export async function handleStandaloneRequest(request, env, fetchImpl = fetch) {
   }
 
   const assetPath = ROUTES.get(url.pathname) || url.pathname;
+  if (assetPath.includes("#")) {
+    return securityHeaders(Response.redirect(new URL(assetPath, request.url), 302));
+  }
   const assetUrl = new URL(request.url);
-  const [pathname, hash] = assetPath.split("#", 2);
-  assetUrl.pathname = pathname;
-  if (hash) assetUrl.searchParams.set("__community_anchor", hash);
+  assetUrl.pathname = assetPath;
   const assetRequest = new Request(assetUrl.toString(), request);
   const response = await env.ASSETS.fetch(assetRequest);
   return securityHeaders(response);

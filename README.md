@@ -65,3 +65,12 @@ npm test
 ```
 
 GitHub Actions runs these checks automatically. The repository is a module source package; its legacy Worker/D1 files are historical prototype material and are not the target deployment.
+
+
+## Independensi, legalitas, dan privasi
+
+Prinsip yang mengikat seluruh desain dan operasional modul dijelaskan dalam [Prinsip Independensi, Legalitas, dan Kepentingan Publik](docs/PRINSIP_INDEPENDENSI.md). IFJ bukan alat pengawasan pemerintah, bukan staf/relawan/mitra operasional pemerintah, dan bukan sistem tandingan atau alat pemalsuan. Fitur hanya membantu warga memahami informasi, menyiapkan kebutuhan, dan memeriksa data yang mereka masukkan sendiri; fitur tidak menggantikan kewenangan atau prosedur resmi.
+
+### UrusWarga — Cocokkan Dokumen
+
+Halaman `/community/uruswarga` menyediakan perbandingan teks nama dan tanggal yang diketik pengguna dari dua dokumen. Proses berjalan di browser, tanpa unggah, API, atau penyimpanan otomatis. Hasil hanya menunjukkan kesamaan/perbedaan teks; bukan pemeriksaan keaslian, keabsahan, atau legalitas dokumen. Pengguna tetap harus merujuk dokumen sumber dan instansi berwenang untuk koreksi atau keputusan administrasi.

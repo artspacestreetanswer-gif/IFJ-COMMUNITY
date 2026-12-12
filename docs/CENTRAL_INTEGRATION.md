@@ -30,7 +30,10 @@ These are the required public route names. The central router must map them to m
 
 ## Supabase separation
 
-Apply `database/supabase/001_community_schema.sql` only to the Community Supabase project. It creates isolated tables:
+Apply migrations in order only to the Community Supabase project:
+
+1. `database/supabase/001_community_schema.sql` — private reports/audit and public read-only directory/articles.
+2. `database/supabase/002_community_operations.sql` — verified organizations, public projects/tasks/events, and mutual-aid needs/offers. It creates isolated tables:
 
 - `community_reports`
 - `community_audit_events`
@@ -97,3 +100,5 @@ The manifest's `routeAssets` maps friendly URLs to these files. The Core router 
 ## Local quality checks
 
 Run `npm test` and `npm run check:syntax` with Node.js 20 or newer. GitHub Actions runs both checks on pushes and pull requests.
+
+The shared operations schema is available for a later authenticated multi-user release. The current `organisasi.html` tool is deliberately local-only and does not synchronize its browser data with Supabase.

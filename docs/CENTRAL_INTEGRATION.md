@@ -82,6 +82,7 @@ The copy-ready static module UI lives in `public/community/`:
 - `index.html` — Community home, local document workshop, and disabled complaint form.
 - `intelligence.html` — local-first Intelligence Workbench.
 - `kotak-alat.html` — open civic tools directory.
+- `organisasi.html` — local-first task board, event planner, and mutual-aid needs/offers register; browser storage only, with JSON backup/restore.
 
 The manifest's `routeAssets` maps friendly URLs to these files. The Core router must implement this mapping or equivalent rewrites; the presence of files in this repository does not make the routes live by itself.
 

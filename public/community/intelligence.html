@@ -80,7 +80,7 @@ $("#makeDraft").addEventListener("click",()=>{
 });
 $("#sortTimeline").addEventListener("click",()=>{
  const lines=$("#timelineInput").value.split(/\n+/).map(s=>s.trim()).filter(Boolean), good=[], bad=[];
- for(const line of lines){const m=line.match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(.+)$/);if(!m||Number.isNaN(Date.parse(m[1])))bad.push(line);else good.push({date:m[1],event:m[2]});}
+ for(const line of lines){const m=line.match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(.+)$/);const parsed=m?new Date(m[1]+"T00:00:00Z"):null;if(!m||Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==m[1])bad.push(line);else good.push({date:m[1],event:m[2]});}
  good.sort((a,b)=>a.date.localeCompare(b.date));
  $("#timelineOutput").textContent=(good.length?good.map((x,i)=>(i+1)+". "+x.date+" — "+x.event).join("\n"):"Tidak ada baris valid.")+(bad.length?"\n\nPerlu diperbaiki:\n"+bad.map(x=>"• "+x).join("\n"):"");
 });

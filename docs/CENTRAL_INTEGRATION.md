@@ -74,3 +74,25 @@ The central repository must be made available to the GitHub connection or its re
 - Human review before publication or referral.
 - No automatic public publication of allegations or evidence.
 - Never store credentials, access tokens, or service-role keys in this repository.
+
+## Module files and route mapping
+
+The copy-ready static module UI lives in `public/community/`:
+
+- `index.html` — Community home, local document workshop, and disabled complaint form.
+- `intelligence.html` — local-first Intelligence Workbench.
+- `kotak-alat.html` — open civic tools directory.
+
+The manifest's `routeAssets` maps friendly URLs to these files. The Core router must implement this mapping or equivalent rewrites; the presence of files in this repository does not make the routes live by itself.
+
+## Server API adapter
+
+- `src/community/public-data.mjs` provides read-only Supabase access using the Community project's anon/publishable key and RLS.
+- `src/community/http.mjs` exposes same-origin GET routes for verified institutions and published articles.
+- The handler returns `null` for paths outside `/api/community/*`, allowing the Core server to continue routing other modules.
+- Report intake and tracking return HTTP 503 and do not contact the database. This is intentional until the security gate is implemented.
+- Import these files only in the Core server runtime, never in a browser bundle.
+
+## Local quality checks
+
+Run `npm test` and `npm run check:syntax` with Node.js 20 or newer. GitHub Actions runs both checks on pushes and pull requests.

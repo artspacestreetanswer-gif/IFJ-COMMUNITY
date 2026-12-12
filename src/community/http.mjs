@@ -42,17 +42,17 @@ export async function handleCommunityApi(request, env, fetchImpl = fetch) {
   }
 
   const publicCollections = {
-    "/api/community/organizations": ["organizations", "listVerifiedOrganizations", "organisations"],
-    "/api/community/projects": ["projects", "listPublicProjects", "projects"],
-    "/api/community/tasks": ["tasks", "listOpenTasks", "tasks"],
-    "/api/community/events": ["events", "listPublishedEvents", "events"],
-    "/api/community/resources": ["resources", "listOpenResources", "resources"]
+    "/api/community/organizations": ["listVerifiedOrganizations", "organizations"],
+    "/api/community/projects": ["listPublicProjects", "projects"],
+    "/api/community/tasks": ["listOpenTasks", "tasks"],
+    "/api/community/events": ["listPublishedEvents", "events"],
+    "/api/community/resources": ["listOpenResources", "resources"]
   };
   const collection = publicCollections[path];
   if (method === "GET" && collection) {
     try {
       const client = createCommunityPublicDataClient(env, fetchImpl);
-      return json({ [collection[2]]: await client[collection[1]]() });
+      return json({ [collection[1]]: await client[collection[0]]() });
     } catch {
       return json({ error: "Data komunitas sementara tidak tersedia." }, 503);
     }

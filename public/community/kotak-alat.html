@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Direktori perangkat lunak terbuka untuk akses keadilan, dokumentasi pelanggaran, transparansi publik, dan solidaritas warga.">
+<title>Kotak Alat Warga — IFJ Community</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#343434;--red:#e23b48;--muted:#aaa;--white:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.65 system-ui,sans-serif}
+a{color:#ff858c}header{padding:17px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;color:white;font-size:14px}
+main{max-width:1120px;margin:auto;padding:30px 5% 70px}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--red);font-weight:800}
+h1{font-size:clamp(36px,7vw,65px);line-height:1.05;margin:12px 0}
+h2{font-size:27px;margin:0 0 8px}h3{font-size:19px;margin:0 0 7px}
+.intro{font-size:18px;max-width:800px;color:#ddd}
+.notice{border-left:3px solid var(--red);background:#211719;padding:13px 16px;margin:22px 0;color:#ddd}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px;margin-top:20px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px;display:flex;flex-direction:column;gap:9px}
+.tool p{margin:0;color:#ccc;font-size:14px;flex:1}
+.tool a{font-weight:700;text-decoration:none}
+.tool a:hover{text-decoration:underline}
+.tag{font-size:11px;color:#ff9ca2;border:1px solid #75434a;border-radius:30px;padding:2px 8px;width:max-content}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+small,.muted{color:var(--muted)}
+.search{width:100%;padding:14px;border:1px solid #555;border-radius:8px;background:#090909;color:white;font:inherit;margin:20px 0}
+footer{padding:25px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.back{display:inline-block;margin:15px 0}
+@media(max-width:600px){header{align-items:flex-start}.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">IFJ <span style="color:#e23b48">FOR HUMANITY</span></div>
+  <nav>
+    <a href="/community/">Beranda</a>
+    <a href="/community/#aduan">Posko Aduan</a>
+    <a href="/community/#dokumen">Bengkel Dokumen</a>
+    <a href="/community/#publikasi">Publikasi</a>
+  </nav>
+</header>
+<main>
+<a class="back" href="/community/">← Kembali ke IFJ FOR HUMANITY</a>
+<div class="kicker">CIVIC TECHNOLOGY · OPEN SOURCE · PUBLIC INTEREST</div>
+<h1>KOTAK ALAT<br>WARGA.</h1>
+<p class="intro">Kumpulan perangkat digital terbuka dan sumber daya gratis untuk membantu warga, pekerja, jurnalis warga, pendamping hukum, peneliti, dan komunitas mengakses keadilan, mendokumentasikan persoalan, mengawasi layanan publik, serta membangun solidaritas.</p>
+<div class="notice"><strong>Gunakan dengan pertimbangan keamanan.</strong> Tautan di halaman ini mengarah ke layanan atau proyek eksternal. IFJ tidak mengoperasikan, mengaudit, atau menjamin keamanan setiap alat. Periksa kebijakan privasi, lisensi, pengelola, dan risiko sebelum mengunggah data. Jangan unggah identitas korban atau bukti sensitif ke layanan yang belum dinilai keamanannya.</div>
+
+<input class="search" id="search" type="search" placeholder="Cari alat, fungsi, atau kebutuhan..." aria-label="Cari perangkat">
+
+<section>
+<h2>01. Akses keadilan & dokumen warga</h2>
+<p class="muted">Perangkat untuk menyusun formulir, wawancara hukum interaktif, dan dokumen administratif.</p>
+<div class="tools">
+<article class="tool"><span class="tag">Wawancara hukum</span><h3>Docassemble</h3><p>Platform sumber terbuka untuk membuat wawancara interaktif dan menghasilkan dokumen berdasarkan jawaban pengguna. Cocok untuk alur permohonan bantuan hukum dan dokumen warga.</p><a href="https://docassemble.org/" target="_blank" rel="noopener noreferrer">Kunjungi Docassemble ↗</a></article>
+<article class="tool"><span class="tag">Panduan akses keadilan</span><h3>A2J Author</h3><p>Perangkat untuk merancang panduan interaktif yang membantu masyarakat memahami dan mengisi proses hukum atau administrasi secara bertahap.</p><a href="https://www.a2jauthor.org/" target="_blank" rel="noopener noreferrer">Kunjungi A2J Author ↗</a></article>
+<article class="tool"><span class="tag">Dokumen & kontrak</span><h3>OpenLaw</h3><p>Rujukan proyek dan teknologi dokumen hukum terbuka. Periksa status proyek, dokumentasi, lisensi, dan kesesuaian sebelum mengadopsinya.</p><a href="https://openlaw.io/" target="_blank" rel="noopener noreferrer">Kunjungi OpenLaw ↗</a></article>
+<article class="tool"><span class="tag">Formulir digital</span><h3>Form.io</h3><p>Kerangka kerja formulir dan pengelolaan data yang dapat digunakan untuk membangun alur intake, pendaftaran, dan formulir layanan komunitas.</p><a href="https://github.com/formio/formio" target="_blank" rel="noopener noreferrer">Repositori Form.io ↗</a></article>
+</div>
+</section>
+
+<section>
+<h2>02. Dokumentasi lapangan & pelaporan pelanggaran</h2>
+<p class="muted">Alat untuk mengelola dokumentasi, kanal pelaporan, dan pemeriksaan integritas berkas. Tidak ada alat yang menghapus seluruh risiko pengawasan atau penyitaan perangkat.</p>
+<div class="tools">
+<article class="tool"><span class="tag">Dokumentasi aman</span><h3>Tella</h3><p>Aplikasi dokumentasi untuk merekam dan mengelola foto, video, serta catatan lapangan dengan fitur perlindungan tertentu. Pelajari model ancaman dan cara pencadangan sebelum digunakan.</p><a href="https://tella-app.org/" target="_blank" rel="noopener noreferrer">Kunjungi Tella ↗</a></article>
+<article class="tool"><span class="tag">Whistleblowing</span><h3>GlobaLeaks</h3><p>Platform sumber terbuka untuk membangun kanal pelaporan. Perlindungan identitas pelapor bergantung pada konfigurasi, operator, jaringan, dan prosedur organisasi.</p><a href="https://www.globaleaks.org/" target="_blank" rel="noopener noreferrer">Kunjungi GlobaLeaks ↗</a></article>
+<article class="tool"><span class="tag">Arsip HAM</span><h3>Uwazi</h3><p>Platform untuk mengelola, mengindeks, menghubungkan, dan menelusuri koleksi dokumen serta informasi terkait hak asasi manusia.</p><a href="https://uwazi.io/" target="_blank" rel="noopener noreferrer">Kunjungi Uwazi ↗</a></article>
+<article class="tool"><span class="tag">Verifikasi media</span><h3>ProofMode</h3><p>Teknologi untuk membantu merekam metadata dan informasi verifikasi pada media digital. Hasil verifikasi bukan jaminan tunggal keaslian atau penerimaan sebagai bukti hukum.</p><a href="https://proofmode.org/" target="_blank" rel="noopener noreferrer">Kunjungi ProofMode ↗</a></article>
+</div>
+</section>
+
+<section>
+<h2>03. Transparansi informasi publik & pengawasan negara</h2>
+<p class="muted">Perangkat untuk permohonan informasi, pelaporan masalah layanan publik, serta analisis data dan dokumen.</p>
+<div class="tools">
+<article class="tool"><span class="tag">Keterbukaan informasi</span><h3>Alaveteli</h3><p>Platform permohonan informasi publik yang membantu masyarakat mengajukan pertanyaan kepada badan publik dan mengarsipkan korespondensi secara terbuka.</p><a href="https://alaveteli.org/" target="_blank" rel="noopener noreferrer">Kunjungi Alaveteli ↗</a></article>
+<article class="tool"><span class="tag">Layanan publik</span><h3>FixMyStreet</h3><p>Platform pelaporan masalah lingkungan dan infrastruktur lokal seperti jalan rusak, lampu jalan, atau fasilitas umum. Integrasi dengan pemerintah setempat perlu disiapkan.</p><a href="https://www.fixmystreet.org/" target="_blank" rel="noopener noreferrer">Kunjungi FixMyStreet ↗</a></article>
+<article class="tool"><span class="tag">Anggaran terbuka</span><h3>OpenSpending</h3><p>Perangkat dan ekosistem data untuk mengeksplorasi serta memvisualisasikan data belanja dan anggaran publik.</p><a href="https://openspending.org/" target="_blank" rel="noopener noreferrer">Kunjungi OpenSpending ↗</a></article>
+<article class="tool"><span class="tag">Investigasi data</span><h3>Aleph</h3><p>Perangkat investigasi untuk mengumpulkan, mencari, dan menghubungkan dokumen serta kumpulan data. Penggunaan harus memperhatikan hukum, privasi, dan risiko salah identifikasi.</p><a href="https://github.com/alephdata/aleph" target="_blank" rel="noopener noreferrer">Repositori Aleph ↗</a></article>
+</div>
+</section>
+
+<section>
+<h2>04. Kesejahteraan sosial & respons komunitas</h2>
+<p class="muted">Alat untuk menemukan layanan, mengumpulkan informasi lapangan, dan mengoordinasikan respons sosial.</p>
+<div class="tools">
+<article class="tool"><span class="tag">Direktori layanan sosial</span><h3>Open Referral</h3><p>Standar terbuka untuk menyusun dan berbagi data layanan masyarakat, seperti bantuan hukum, pangan, kesehatan, tempat perlindungan, dan layanan sosial.</p><a href="https://openreferral.org/" target="_blank" rel="noopener noreferrer">Kunjungi Open Referral ↗</a></article>
+<article class="tool"><span class="tag">Pemetaan krisis</span><h3>Ushahidi</h3><p>Platform pengumpulan laporan warga dan pemetaan informasi untuk pemantauan situasi, bencana, dan kebutuhan komunitas.</p><a href="https://www.ushahidi.com/" target="_blank" rel="noopener noreferrer">Kunjungi Ushahidi ↗</a></article>
+<article class="tool"><span class="tag">Pendataan lapangan</span><h3>KoboToolbox</h3><p>Perangkat pengumpulan data dan survei lapangan, termasuk dukungan pengisian offline pada aplikasi yang sesuai. Lindungi data responden dan batasi akses.</p><a href="https://www.kobotoolbox.org/" target="_blank" rel="noopener noreferrer">Kunjungi KoboToolbox ↗</a></article>
+</div>
+</section>
+
+<section>
+<h2>05. Gudang perangkat lunak & sumber terbuka</h2>
+<p class="muted">Indeks untuk menemukan proyek lain yang dapat dipelajari, digunakan, atau dikembangkan bersama.</p>
+<div class="tools">
+<article class="tool"><span class="tag">Civic technology</span><h3>Awesome Civic Tech</h3><p>Kumpulan rujukan proyek dan perangkat untuk partisipasi warga, demokrasi, transparansi, dan keterlibatan publik.</p><a href="https://github.com/dylanrees/citizen-engagement" target="_blank" rel="noopener noreferrer">Citizen Engagement ↗</a><a href="https://github.com/opendata/awesome-civic-tech" target="_blank" rel="noopener noreferrer">Awesome Civic Tech ↗</a></article>
+<article class="tool"><span class="tag">Barang publik digital</span><h3>Digital Public Goods Alliance</h3><p>Registri dan ekosistem barang publik digital yang dapat menjadi rujukan untuk menemukan solusi digital terbuka.</p><a href="https://digitalpublicgoods.net/registry/" target="_blank" rel="noopener noreferrer">Buka registri ↗</a></article>
+<article class="tool"><span class="tag">Self-hosted</span><h3>Awesome Selfhosted</h3><p>Daftar aplikasi yang dapat di-host sendiri untuk kebutuhan organisasi, komunitas, arsip, komunikasi, dan pengelolaan kerja.</p><a href="https://github.com/awesome-selfhosted/awesome-selfhosted" target="_blank" rel="noopener noreferrer">Repositori Awesome Selfhosted ↗</a></article>
+<article class="tool"><span class="tag">Layanan developer</span><h3>Free for Dev</h3><p>Daftar layanan yang memiliki paket gratis untuk pengembangan. Batas penggunaan, kebijakan, dan ketentuan gratis dapat berubah sewaktu-waktu.</p><a href="https://free-for.dev/" target="_blank" rel="noopener noreferrer">Kunjungi Free for Dev ↗</a></article>
+</div>
+</section>
+
+<section>
+<h2>Bagaimana IFJ memanfaatkan perangkat ini?</h2>
+<div class="tools">
+<article class="tool"><h3>Untuk warga</h3><p>Pelajari panduan hak, pilih alat dokumentasi yang sesuai, cari lembaga pendamping, dan pahami risiko sebelum mengirim informasi.</p></article>
+<article class="tool"><h3>Untuk komunitas & LBH</h3><p>Adaptasi formulir intake, direktori layanan, alur dokumen, dan sistem pengarsipan dengan tata kelola serta pembatasan akses yang jelas.</p></article>
+<article class="tool"><h3>Untuk pengembang</h3><p>Periksa lisensi, dokumentasi, kebutuhan server, keamanan, dan status pemeliharaan sebelum melakukan fork atau integrasi ke IFJ.</p></article>
+</div>
+<div class="notice"><strong>Prinsip IFJ:</strong> perangkat digital adalah sarana, bukan pengganti kerja pendampingan, verifikasi manusia, tanggung jawab organisasi, atau perlindungan korban. Jangan mempublikasikan tuduhan, identitas, atau dokumen pribadi tanpa dasar, persetujuan, dan pemeriksaan risiko.</div>
+</section>
+
+<section>
+<h2>Kontribusi direktori</h2>
+<p>Menemukan perangkat terbuka yang berguna bagi masyarakat? Usulkan tambahan melalui repositori IFJ-COMMUNITY. Sertakan nama proyek, situs resmi, lisensi, fungsi, status pemeliharaan, dan catatan keamanan.</p>
+<a href="https://github.com/artspacestreetanswer-gif/IFJ-COMMUNITY/issues" target="_blank" rel="noopener noreferrer">Usulkan perangkat melalui GitHub Issues ↗</a>
+</section>
+</main>
+<footer>
+<strong>IFJ FOR HUMANITY</strong><br>
+Created by Drianda Alpha (RIAN) · Street Answer Artspace (SAA).<br>
+Direktori referensi independen. Tautan eksternal bukan dukungan atau jaminan keamanan dari IFJ.
+</footer>
+<script>
+const search = document.getElementById("search");
+search.addEventListener("input", () => {
+  const q = search.value.toLowerCase().trim();
+  document.querySelectorAll(".tool").forEach(card => {
+    card.hidden = q !== "" && !card.innerText.toLowerCase().includes(q);
+  });
+  document.querySelectorAll("section").forEach(section => {
+    const cards = [...section.querySelectorAll(".tool")];
+    if (cards.length) section.hidden = cards.every(card => card.hidden);
+  });
+});
+</script>
+</body>
+</html>

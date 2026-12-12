@@ -68,6 +68,7 @@ footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--muted);font-
 <footer>IFJ FOR HUMANITY · Diciptakan oleh Drianda Alpha (RIAN) · Street Answer Artspace (SAA) · Prototipe pengembangan untuk demonstrasi dan pengujian dengan data simulasi.</footer>
 <script>
 const $=s=>document.querySelector(s);
+const MAX_HASH_FILE_BYTES=25*1024*1024;
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));
@@ -100,6 +101,7 @@ $("#classifyBtn").addEventListener("click",()=>{
 });
 $("#hashBtn").addEventListener("click",async()=>{
  const f=$("#hashFile").files[0];if(!f){$("#hashOutput").textContent="Pilih berkas terlebih dahulu.";return;}
+ if(f.size>MAX_HASH_FILE_BYTES){$("#hashOutput").textContent="Berkas melebihi batas 25 MB. Pilih berkas yang lebih kecil.";return;}
  if(!crypto.subtle){$("#hashOutput").textContent="Web Crypto tidak tersedia. Gunakan browser modern melalui koneksi aman.";return;}
  $("#hashOutput").textContent="Menghitung…";
  try{const digest=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());const hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");$("#hashOutput").textContent="Nama: "+f.name+"\nUkuran: "+f.size+" bytes\nSHA-256: "+hash+"\n\nCatat hash bersama konteks pengambilan dan pengelolaan berkas. Hash saja tidak membuktikan keaslian."; }

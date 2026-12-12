@@ -13,7 +13,8 @@
     "/community/intelligence",
     "/community/kotak-alat",
     "/community/organisasi",
-    "/community/osint"
+    "/community/osint",
+    "/community/uruswarga"
   ],
   "apiBasePath": "/api/community",
   "database": {
@@ -36,7 +37,10 @@
     "publicComplaintInsert": false,
     "publicComplaintRead": false,
     "serviceRoleInBrowser": false,
-    "requiresServerSideIntake": true
+    "requiresServerSideIntake": true,
+    "independentPublicUtility": true,
+    "noGovernmentSurveillance": true,
+    "noDocumentForgery": true
   },
   "routeAssets": {
     "/community": "/community/index.html",
@@ -46,7 +50,8 @@
     "/community/intelligence": "/community/intelligence.html",
     "/community/kotak-alat": "/community/kotak-alat.html",
     "/community/organisasi": "/community/organisasi.html",
-    "/community/osint": "/community/osint-recon.html"
+    "/community/osint": "/community/osint-recon.html",
+    "/community/uruswarga": "/community/uruswarga.html"
   },
   "apiRoutes": {
     "GET /api/community/institutions": "src/community/http.mjs",
@@ -63,6 +68,7 @@
     "local-first community task board",
     "community events planner",
     "mutual-aid needs and offers register",
-    "local-first OSINT recon: file SHA-256 and public-source search links"
+    "local-first OSINT recon: file SHA-256 and public-source search links",
+    "UrusWarga local-first document text comparison (no upload, no automatic storage, no legal validity determination)"
   ]
 }

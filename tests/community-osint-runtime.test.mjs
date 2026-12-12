@@ -9,7 +9,7 @@ const script=html.split("<script>").at(-1)?.split("</script>")[0];
 assert.ok(script);
 
 class Element {
- constructor(){this.value="";this.files=[];this.textContent="";this.children=[];this.listeners={};}
+ constructor(tagName="div"){this.tagName=tagName;this.value="";this.files=[];this.textContent="";this.children=[];this.listeners={};}
  addEventListener(type,fn){(this.listeners[type] ||= []).push(fn);}
  async dispatch(type,event={}){for(const fn of this.listeners[type]||[])await fn({preventDefault(){},currentTarget:this,target:this,...event});}
  replaceChildren(...nodes){this.children=[...nodes];}
@@ -18,7 +18,7 @@ class Element {
 function harness(){
  const selectors=["#fileInput","#fileOutput","#analyzeFile","#queryInput","#searchOutput","#sourceLinks","#buildSearch"];
  const elements=new Map(selectors.map(s=>[s,new Element()]));
- runInNewContext(script,{document:{querySelector:s=>elements.get(s)},crypto:webcrypto,Uint8Array,URL,encodeURIComponent});
+ runInNewContext(script,{document:{querySelector:s=>elements.get(s),createElement:tag=>new Element(tag)},crypto:webcrypto,Uint8Array,URL,encodeURIComponent});
  return elements;
 }
 
@@ -48,6 +48,6 @@ test("OSINT rejects malformed IPv6 and builds safe links for valid IPv6",async()
  assert.equal(elements.get("#sourceLinks").children.length,4);
  for(const card of elements.get("#sourceLinks").children){
   const link=card.children.find(x=>x.tagName==="a");
-  assert.ok(link===undefined||link.rel==="noopener noreferrer");
+  assert.ok(link);\n  assert.equal(link.rel,"noopener noreferrer");
  }
 });

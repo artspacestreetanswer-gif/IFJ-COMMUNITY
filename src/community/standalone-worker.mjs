@@ -2,7 +2,16 @@ import { handleCommunityApi } from "./http.mjs";
 
 const ROUTES = new Map([
   ["/", "/community/index.html"],
+  ["/community/", "/community/index.html"],
   ["/community", "/community/index.html"],
+  ["/community/aduan", "/community/index.html#aduan"],
+  ["/community/arsip", "/community/index.html#publikasi"],
+  ["/community/direktori", "/community/index.html#direktori"],
+  ["/community/intelligence", "/community/intelligence.html"],
+  ["/community/kotak-alat", "/community/kotak-alat.html"],
+  ["/community/organisasi", "/community/organisasi.html"],
+  ["/community/osint", "/community/osint-recon.html"],
+  ["/community/uruswarga", "/community/uruswarga.html"],
   ["/intelligence", "/community/intelligence.html"],
   ["/kotak-alat", "/community/kotak-alat.html"],
   ["/organisasi", "/community/organisasi.html"],
@@ -41,7 +50,9 @@ export async function handleStandaloneRequest(request, env, fetchImpl = fetch) {
 
   const assetPath = ROUTES.get(url.pathname) || url.pathname;
   const assetUrl = new URL(request.url);
-  assetUrl.pathname = assetPath;
+  const [pathname, hash] = assetPath.split("#", 2);
+  assetUrl.pathname = pathname;
+  if (hash) assetUrl.searchParams.set("__community_anchor", hash);
   const assetRequest = new Request(assetUrl.toString(), request);
   const response = await env.ASSETS.fetch(assetRequest);
   return securityHeaders(response);

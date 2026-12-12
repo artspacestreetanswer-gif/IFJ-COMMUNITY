@@ -1,7 +1,7 @@
 # IFJ Community — Standalone Deployment Guide
 
 **Target runtime:** Cloudflare Workers with static assets.
-**Config:** `wrangler.community.toml`.
+**Config:** `wrangler.toml`.
 **Status:** adapter implemented; staging deployment and live smoke tests still required.
 
 ## 1. Before deployment
@@ -25,8 +25,8 @@ npx wrangler whoami
 Set the Community Supabase URL and publishable/anon key as Worker secrets:
 
 ```sh
-npx wrangler secret put IFJ_COMMUNITY_SUPABASE_URL --config wrangler.community.toml
-npx wrangler secret put IFJ_COMMUNITY_SUPABASE_ANON_KEY --config wrangler.community.toml
+npx wrangler secret put IFJ_COMMUNITY_SUPABASE_URL
+npx wrangler secret put IFJ_COMMUNITY_SUPABASE_ANON_KEY
 ```
 
 The adapter uses these variables server-side. Never place a service-role key in browser code, static files, `.env`, or this repository. The current public-data adapter requires only the anon/publishable key and relies on RLS.
@@ -45,7 +45,7 @@ npm test
 Start a local Worker preview:
 
 ```sh
-npx wrangler dev --config wrangler.community.toml
+npx wrangler dev
 ```
 
 Check at minimum:
@@ -63,7 +63,7 @@ Check at minimum:
 Only after the database is prepared and local checks pass:
 
 ```sh
-npx wrangler deploy --config wrangler.community.toml
+npx wrangler deploy
 ```
 
 Use the generated Worker URL as a staging URL first. Do not point a public production domain at it until the smoke tests and access review pass.

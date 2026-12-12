@@ -30,6 +30,21 @@ test("standalone friendly routes map to existing Community assets", async () => 
   assert.deepEqual(env.requested, ["/community/intelligence.html"]);
 });
 
+test("canonical mounted-module routes also resolve in standalone mode", async () => {
+  const env = makeEnv();
+  const response = await handleStandaloneRequest(new Request("https://community.example/community/osint"), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(env.requested, ["/community/osint-recon.html"]);
+});
+
+test("section aliases redirect while preserving their page anchor", async () => {
+  const env = makeEnv();
+  const response = await handleStandaloneRequest(new Request("https://community.example/community/aduan"), env);
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get("Location"), "https://community.example/community/index.html#aduan");
+  assert.deepEqual(env.requested, []);
+});
+
 test("legacy D1 complaint endpoints are never passed to static assets", async () => {
   const env = makeEnv();
   const response = await handleStandaloneRequest(new Request("https://community.example/api/reports", { method: "POST" }), env);

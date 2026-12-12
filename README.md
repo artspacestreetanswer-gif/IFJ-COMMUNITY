@@ -53,7 +53,7 @@ Authentication, secure complaint intake, contributor registration, editorial das
 
 ## Module package and quality checks
 
-Copy-ready assets for the future Core mount live in `public/community/`, including a local-first organizing and solidarity workspace (`organisasi.html`). A separate schema migration defines the future shared organization/project/task/event/mutual-aid directory; the current browser tool does not sync those records. Friendly URL-to-file mapping is recorded in `module/manifest.json`.
+Copy-ready assets for the future Core mount live in `public/community/`, including a local-first organizing and solidarity workspace (`organisasi.html`) and OSINT Recon (`osint-recon.html`) for local file hashing and public-source search links. OSINT Recon does not run network scans, upload files, or proxy arbitrary URLs. A separate schema migration defines the future shared organization/project/task/event/mutual-aid directory; the current browser tool does not sync those records. Friendly URL-to-file mapping is recorded in `module/manifest.json`.
 
 The server-only, read-only Supabase adapter and same-origin API handler are in `src/community/`. They use the dedicated Community Supabase project and never expose a service-role key. Complaint intake and tracking remain disabled.
 

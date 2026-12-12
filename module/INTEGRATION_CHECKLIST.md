@@ -17,7 +17,7 @@ Dokumen ini menjadi gerbang integrasi. Centang hanya setelah pengujian benar-ben
 - [ ] Navigasi kembali ke Core berfungsi.
 
 ## Database isolation
-- [ ] Migration diterapkan hanya ke project Supabase Community.
+- [ ] Migrations `001` and `002` diterapkan berurutan hanya ke project Supabase Community.
 - [ ] Project Core tidak menerima tabel atau perubahan skema Community.
 - [ ] RLS aktif pada semua tabel Community.
 - [ ] Anon/authenticated hanya dapat membaca direktori terverifikasi dan artikel terbit.

@@ -49,3 +49,18 @@ Authentication, secure complaint intake, contributor registration, editorial das
 - Human review before allegations or articles become public.
 - No claim to replace lawyers, courts, or official complaint mechanisms.
 - Transparent authorship and accountable governance.
+
+## Module package and quality checks
+
+Copy-ready assets for the future Core mount live in `public/community/`. Friendly URL-to-file mapping is recorded in `module/manifest.json`.
+
+The server-only, read-only Supabase adapter and same-origin API handler are in `src/community/`. They use the dedicated Community Supabase project and never expose a service-role key. Complaint intake and tracking remain disabled.
+
+Run checks with Node.js 20+:
+
+```sh
+npm run check:syntax
+npm test
+```
+
+GitHub Actions runs these checks automatically. The repository is a module source package; its legacy Worker/D1 files are historical prototype material and are not the target deployment.

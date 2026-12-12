@@ -20,6 +20,7 @@ Roadmap ini membedakan prototipe yang dapat didemonstrasikan dari sistem yang am
 
 ## Tahap 3 — Modul komunitas
 - Direktori bantuan dengan proses verifikasi dan pembaruan.
+- Direktori organisasi, proyek, tugas, agenda, dan kebutuhan/tawaran solidaritas dengan persetujuan publikasi dan kontrol akses.
 - Alur rujukan ke LBH/organisasi berdasarkan persetujuan pelapor.
 - Dashboard tindak lanjut internal.
 - Pengelolaan artikel dan moderasi.

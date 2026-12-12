@@ -49,3 +49,22 @@ test("OSINT Recon is local-first and does not expose a generic proxy", async () 
   assert.doesNotMatch(html, /fetch\s*\(/);
   assert.doesNotMatch(html, /\/api\/proxy/);
 });
+
+test("organizing workspace validates imported records and reports storage failures", async () => {
+  const html = await readFile(new URL("../public/community/organisasi.html", import.meta.url), "utf8");
+  assert.match(html, /MAX_IMPORT_BYTES=1024\*1024/);
+  assert.match(html, /function validateState/);
+  assert.match(html, /Penyimpanan gagal/);
+  assert.match(html, /finally\{e\.target\.value=""\}/);
+});
+
+test("Intelligence Workbench bounds file hashing and rejects impossible chronology dates", async () => {
+  const html = await readFile(new URL("../public/community/intelligence.html", import.meta.url), "utf8");
+  assert.match(html, /MAX_HASH_FILE_BYTES=25\*1024\*1024/);
+  assert.match(html, /parsed\.toISOString\(\)\.slice\(0,10\)!==m\[1\]/);
+});
+
+test("OSINT IPv6 validation delegates syntax checking to the URL parser", async () => {
+  const html = await readFile(new URL("../public/community/osint-recon.html", import.meta.url), "utf8");
+  assert.match(html, /new URL\("http:\/\/\["+value+"\]"\)/);
+});

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="UrusWarga — alat bantu independen untuk memeriksa konsistensi data yang dimasukkan sendiri, langsung di perangkat.">
+<title>Cocokkan Dokumen — UrusWarga</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#383838;--red:#e23b48;--muted:#aaa;--white:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 system-ui,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#ff7c84}.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--red)}
+main{max-width:960px;margin:auto;padding:30px 5% 70px}.kicker{color:var(--red);font-weight:800;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.05;margin:10px 0}h2{font-size:23px;margin:0 0 12px}
+.lead{font-size:18px;color:#ddd;max-width:760px}.muted{color:var(--muted)}
+.notice{border-left:3px solid var(--red);padding:13px 16px;background:#211719;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:10px;margin:16px 0}
+label{display:block;font-size:14px;color:#ddd;margin:12px 0 5px}
+input{width:100%;padding:12px;background:#0d0d0d;color:white;border:1px solid #555;border-radius:7px;font:inherit}
+button{background:var(--red);border:0;color:white;font-weight:800;padding:12px 16px;border-radius:7px;font:inherit;cursor:pointer}
+button.secondary{background:#333}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}
+.status{font-weight:800}.match{color:#9de0ad}.diff{color:#ff9a9f}.empty{color:#f3cc82}
+footer{padding:22px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:560px){th,td{padding:8px 5px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">URUS<span>WARGA</span></div><nav><a href="/community">IFJ Community</a> · <a href="/community/kotak-alat">Kotak Alat</a></nav></header>
+<main>
+<div class="kicker">JEMBATAN INDEPENDEN LAYANAN PUBLIK</div>
+<h1>Cocokkan Dokumen</h1>
+<p class="lead">Bandingkan nama dan tanggal yang kamu ketik sendiri dari dua dokumen. Pemeriksaan berjalan di perangkat ini; tidak ada foto, berkas, atau isi formulir yang diunggah.</p>
+<div class="notice"><strong>Penting:</strong> Ini hanya pemeriksaan konsistensi teks, bukan verifikasi keaslian, pengesahan, penilaian legalitas, atau keputusan administrasi. Jangan gunakan hasil ini sebagai pengganti pemeriksaan oleh instansi berwenang.</div>
+<div class="grid">
+<section class="panel" aria-labelledby="doc-a-title">
+<h2 id="doc-a-title">Dokumen A</h2>
+<label for="a-name">Nama sebagaimana tertulis</label><input id="a-name" maxlength="160" autocomplete="off" placeholder="Ketik nama dari dokumen A">
+<label for="a-date">Tanggal sebagaimana tertulis</label><input id="a-date" maxlength="40" autocomplete="off" placeholder="Contoh: 12-03-2001">
+</section>
+<section class="panel" aria-labelledby="doc-b-title">
+<h2 id="doc-b-title">Dokumen B</h2>
+<label for="b-name">Nama sebagaimana tertulis</label><input id="b-name" maxlength="160" autocomplete="off" placeholder="Ketik nama dari dokumen B">
+<label for="b-date">Tanggal sebagaimana tertulis</label><input id="b-date" maxlength="40" autocomplete="off" placeholder="Contoh: 12-03-2001">
+</section>
+</div>
+<div class="actions"><button id="compare" type="button">Bandingkan data</button><button id="clear" class="secondary" type="button">Hapus semua isian</button></div>
+<section id="results" class="panel" aria-live="polite" hidden>
+<h2>Hasil perbandingan</h2>
+<p class="muted">Hasil membandingkan teks setelah spasi berlebih dirapikan dan huruf diseragamkan. Tanggal dibandingkan sebagai teks; format tanggal yang berbeda bisa menghasilkan perbedaan.</p>
+<table><thead><tr><th>Kolom</th><th>Dokumen A</th><th>Dokumen B</th><th>Status</th></tr></thead><tbody id="result-rows"></tbody></table>
+<p id="summary" role="status"></p>
+</section>
+<p class="muted">Privasi: jangan menyalin nomor identitas, alamat, nomor dokumen, atau informasi lain yang tidak diperlukan. Tutup halaman atau tekan “Hapus semua isian” setelah selesai. Tidak ada penyimpanan otomatis.</p>
+</main>
+<footer>UrusWarga · Dibangun sebagai perangkat independen untuk kepentingan publik. Bukan layanan pemerintah dan tidak menyatakan dukungan resmi dari instansi mana pun.<br>Diciptakan oleh Drianda Alpha (RIAN) · Street Answer Artspace (SAA).</footer>
+<script>
+const fields = ["a-name","a-date","b-name","b-date"];
+const get = (id) => document.getElementById(id);
+function normalize(value) { return value.trim().replace(/\s+/g," ").toLocaleLowerCase("id-ID"); }
+function compareField(label,a,b) {
+  const left=a.trim(), right=b.trim();
+  if (!left || !right) return {label,left:left||"—",right:right||"—",status:"Belum lengkap",kind:"empty"};
+  const same=normalize(left)===normalize(right);
+  return {label,left,right,status:same?"Sama":"Berbeda",kind:same?"match":"diff"};
+}
+function cell(tag,value,className) {
+  const node=document.createElement(tag); node.textContent=value;
+  if(className) node.className=className;
+  return node;
+}
+get("compare").addEventListener("click",()=>{
+  const rows=[
+    compareField("Nama",get("a-name").value,get("b-name").value),
+    compareField("Tanggal",get("a-date").value,get("b-date").value)
+  ];
+  const body=get("result-rows"); body.replaceChildren();
+  for(const row of rows) {
+    const tr=document.createElement("tr");
+    tr.append(cell("th",row.label),cell("td",row.left),cell("td",row.right),cell("td",row.status,"status "+row.kind));
+    body.append(tr);
+  }
+  const complete=rows.every(row=>row.kind!=="empty");
+  const same=complete && rows.every(row=>row.kind==="match");
+  get("summary").textContent=!complete
+    ?"Lengkapi kedua kolom pada setiap bagian untuk memperoleh perbandingan lengkap."
+    :same
+      ?"Teks pada dua kolom yang diperiksa sama. Ini tidak membuktikan bahwa dokumen asli atau isinya sah."
+      :"Ada perbedaan teks. Periksa dokumen sumber dan tanyakan prosedur koreksi kepada instansi yang berwenang.";
+  get("results").hidden=false;
+});
+get("clear").addEventListener("click",()=>{
+  for(const id of fields) get(id).value="";
+  get("result-rows").replaceChildren(); get("summary").textContent="";
+  get("results").hidden=true; get("a-name").focus();
+});
+</script>
+</body>
+</html>

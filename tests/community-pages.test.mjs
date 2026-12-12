@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
+
+const pages = [
+  "public/community/index.html",
+  "public/community/intelligence.html",
+  "public/community/kotak-alat.html",
+  "public/community/organisasi.html"
+];
+
+test("all Community page inline scripts parse as JavaScript", async () => {
+  for (const path of pages) {
+    const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+    assert.ok(scripts.length > 0, path + " should contain an inline script");
+    scripts.forEach((match, index) => {
+      assert.doesNotThrow(() => new Script(match[1]), path + " script " + index);
+    });
+  }
+});
+
+test("organizing workspace is local-first and provides data portability", async () => {
+  const html = await readFile(new URL("../public/community/organisasi.html", import.meta.url), "utf8");
+  assert.match(html, /localStorage/);
+  assert.match(html, /ifj-community-board-v1/);
+  assert.match(html, /Ekspor cadangan JSON/);
+  assert.match(html, /Impor JSON/);
+  assert.match(html, /Hapus semua data lokal/);
+  assert.doesNotMatch(html, /fetch\s*\(/);
+});
+
+test("Community demo does not submit complaint or tracking forms to an API", async () => {
+  const html = await readFile(new URL("../public/community/index.html", import.meta.url), "utf8");
+  assert.match(html, /Posko Aduan belum aktif/);
+  assert.match(html, /Pelacakan aduan belum aktif/);
+  assert.doesNotMatch(html, /api\("\/api\/community\/reports/);
+});

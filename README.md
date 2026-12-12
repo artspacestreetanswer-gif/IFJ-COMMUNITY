@@ -34,7 +34,7 @@ Required server environment variables are documented in [Central Integration Con
 
 ## Legacy development scaffold
 
-The initial experimental prototype includes a Cloudflare Worker and D1 configuration (`src/index.ts`, `wrangler.toml`, and `database/schema.sql`). This is retained as historical development material and is **not** the target production deployment architecture. Do not create a separate Worker or D1 database for the intended central-module integration.
+The initial experimental D1 prototype remains in `src/index.ts` and `database/schema.sql` as historical material. The active `wrangler.toml` now targets the dedicated Community Worker entrypoint and has no D1 binding. Do not create a separate Worker or D1 database for the intended central-module integration.
 
 The current complaint intake prototype is not a secure reporting channel. Do not submit real complaints, personal data, victim identities, exact addresses, private documents, or evidence.
 
@@ -65,7 +65,7 @@ npm run check:syntax
 npm test
 ```
 
-GitHub Actions runs these checks automatically. The legacy Worker/D1 files are historical prototype material and must not be used as a fallback for Community data or complaint intake. The standalone target now has a dedicated Community Worker entrypoint without a D1 binding (`wrangler.community.toml`); the mounted mode uses the Core server adapter. Both still require staging verification.
+GitHub Actions runs these checks automatically. The legacy D1 source files are historical prototype material and must not be used as a fallback for Community data or complaint intake. The standalone target now has a dedicated Community Worker entrypoint without a D1 binding (`wrangler.toml`); the mounted mode uses the Core server adapter. Both still require staging verification.
 
 
 ## Independensi, legalitas, dan privasi

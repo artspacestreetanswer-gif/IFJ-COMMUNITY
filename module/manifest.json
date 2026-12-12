@@ -36,7 +36,7 @@
     "standalone": {
       "supported": true,
       "adapter": "src/community/standalone-worker.mjs",
-      "config": "wrangler.community.toml",
+      "config": "wrangler.toml",
       "status": "staging-validation-pending"
     },
     "mountedModule": {

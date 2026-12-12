@@ -104,3 +104,12 @@ comment on table public.community_reports is
   'Private IFJ Community intake records. No public or authenticated direct access policy.';
 comment on table public.community_audit_events is
   'Private audit trail for Community reports. Server-side access only.';
+
+-- Explicit SQL privileges complement RLS; RLS alone does not grant table privileges.
+revoke all on table public.community_reports from anon, authenticated;
+revoke all on table public.community_audit_events from anon, authenticated;
+revoke all on table public.community_editorial_events from anon, authenticated;
+revoke all on table public.community_institutions from anon, authenticated;
+revoke all on table public.community_articles from anon, authenticated;
+grant select on table public.community_institutions to anon, authenticated;
+grant select on table public.community_articles to anon, authenticated;

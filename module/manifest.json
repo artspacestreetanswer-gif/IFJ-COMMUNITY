@@ -31,5 +31,19 @@
     "publicComplaintRead": false,
     "serviceRoleInBrowser": false,
     "requiresServerSideIntake": true
+  },
+  "routeAssets": {
+    "/community": "/community/index.html",
+    "/community/aduan": "/community/index.html#aduan",
+    "/community/arsip": "/community/index.html#publikasi",
+    "/community/direktori": "/community/index.html#direktori",
+    "/community/intelligence": "/community/intelligence.html",
+    "/community/kotak-alat": "/community/kotak-alat.html"
+  },
+  "apiRoutes": {
+    "GET /api/community/institutions": "src/community/http.mjs",
+    "GET /api/community/articles": "src/community/http.mjs",
+    "POST /api/community/reports": "disabled-until-security-gate",
+    "POST /api/community/reports/track": "disabled-until-security-gate"
   }
 }

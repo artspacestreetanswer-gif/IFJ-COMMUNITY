@@ -48,6 +48,7 @@ test("OSINT rejects malformed IPv6 and builds safe links for valid IPv6",async()
  assert.equal(elements.get("#sourceLinks").children.length,4);
  for(const card of elements.get("#sourceLinks").children){
   const link=card.children.find(x=>x.tagName==="a");
-  assert.ok(link);\n  assert.equal(link.rel,"noopener noreferrer");
+  assert.ok(link);
+  assert.equal(link.rel,"noopener noreferrer");
  }
 });

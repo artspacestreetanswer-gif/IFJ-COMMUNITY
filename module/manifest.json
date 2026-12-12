@@ -29,9 +29,23 @@
     ]
   },
   "deployment": {
-    "standalone": false,
-    "hostedBy": "IFJ Core",
-    "requiresSeparateWebsite": false
+    "modes": [
+      "standalone-cloudflare-worker",
+      "mounted-ifj-core-module"
+    ],
+    "standalone": {
+      "supported": true,
+      "adapter": "src/community/standalone-worker.mjs",
+      "config": "wrangler.community.toml",
+      "status": "staging-validation-pending"
+    },
+    "mountedModule": {
+      "supported": true,
+      "mountPath": "/community",
+      "apiBasePath": "/api/community",
+      "status": "requires-core-integration"
+    },
+    "databaseIndependent": true
   },
   "security": {
     "publicComplaintInsert": false,
@@ -68,7 +82,9 @@
     "local-first community task board",
     "community events planner",
     "mutual-aid needs and offers register",
-    "local-first OSINT recon: file SHA-256 and public-source search links",
-    "UrusWarga local-first document text comparison (no upload, no automatic storage, no legal validity determination)"
+    "local-first OSINT recon: file SHA-256 and public-source search links"
+  ],
+  "comingSoon": [
+    "UrusWarga — Jembatan Independen Layanan Publik"
   ]
 }

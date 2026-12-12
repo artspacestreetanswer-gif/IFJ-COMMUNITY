@@ -10,15 +10,16 @@ Origin: North Sumatra, Indonesia.
 
 ## Target architecture
 
-IFJ Community is developed in this repository as an independently maintained module. It is intended to run inside the central IFJ FOR HUMANITY website at **`/community`**.
+IFJ Community is one independently maintained codebase with two intended installation modes:
 
-- The central IFJ website is the only public website and deployment.
-- This repository remains the independent source repository for the Community module.
-- Community data remains in its own Supabase project: `ruqomiqjvuwhkpiaalgu`.
-- Community database tables use the `community_*` prefix and remain separate from IFJ Core data.
-- No standalone Community website, domain, Cloudflare Worker, or deployment is part of the target architecture.
+- **Standalone hosting:** a separately deployable Community website with its own hostname and hosting configuration.
+- **Mounted module:** the same Community application mounted inside the live IFJ FOR HUMANITY website under `/community/*`, with its API under `/api/community/*`.
 
-See [Central Integration Contract](docs/CENTRAL_INTEGRATION.md) and [module manifest](module/manifest.json).
+Both modes use the dedicated Community Supabase project `ruqomiqjvuwhkpiaalgu`, isolated from IFJ Core tables. The UI, feature logic, database schema, and security boundaries must remain consistent; only the hosting adapter and route base differ.
+
+The dual-hosting design is documented in [Dual Hosting Architecture](docs/DUAL_HOSTING_ARCHITECTURE.md). The central integration contract is in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md).
+
+**Status:** dual-hosting architecture is specified, but the standalone adapter and deployment smoke tests are not yet complete. Do not treat either mode as production-ready until its acceptance tests pass.
 
 ## Database
 
@@ -64,13 +65,15 @@ npm run check:syntax
 npm test
 ```
 
-GitHub Actions runs these checks automatically. The repository is a module source package; its legacy Worker/D1 files are historical prototype material and are not the target deployment.
+GitHub Actions runs these checks automatically. The legacy Worker/D1 files are historical prototype material and must not be used as a fallback for Community data or complaint intake. The planned standalone target uses a dedicated Community Worker entrypoint without a D1 binding; the mounted mode uses the Core server adapter.
 
 
 ## Independensi, legalitas, dan privasi
 
 Prinsip yang mengikat seluruh desain dan operasional modul dijelaskan dalam [Prinsip Independensi, Legalitas, dan Kepentingan Publik](docs/PRINSIP_INDEPENDENSI.md). IFJ bukan alat pengawasan pemerintah, bukan staf/relawan/mitra operasional pemerintah, dan bukan sistem tandingan atau alat pemalsuan. Fitur hanya membantu warga memahami informasi, menyiapkan kebutuhan, dan memeriksa data yang mereka masukkan sendiri; fitur tidak menggantikan kewenangan atau prosedur resmi.
 
-### UrusWarga — Cocokkan Dokumen
+### UrusWarga — Coming Soon
+
+UrusWarga is intentionally held out of the active finishing scope. Its current page is a preview only and must not be represented as a completed service.
 
 Halaman `/community/uruswarga` menyediakan perbandingan teks nama dan tanggal yang diketik pengguna dari dua dokumen. Proses berjalan di browser, tanpa unggah, API, atau penyimpanan otomatis. Hasil hanya menunjukkan kesamaan/perbedaan teks; bukan pemeriksaan keaslian, keabsahan, atau legalitas dokumen. Pengguna tetap harus merujuk dokumen sumber dan instansi berwenang untuk koreksi atau keputusan administrasi.

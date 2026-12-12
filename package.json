@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node --test",
     "test:watch": "node --test --watch",
-    "check:syntax": "node --check src/community/public-data.mjs && node --check tests/community-public-data.test.mjs && node --check src/community/http.mjs && node --check tests/community-http.test.mjs && node --check tests/community-pages.test.mjs && node --check tests/community-schema-safety.test.mjs && node --check tests/community-organisasi-runtime.test.mjs && node --check tests/community-intelligence-runtime.test.mjs"
+    "check:syntax": "node --check src/community/public-data.mjs && node --check tests/community-public-data.test.mjs && node --check src/community/http.mjs && node --check tests/community-http.test.mjs && node --check tests/community-pages.test.mjs && node --check tests/community-schema-safety.test.mjs && node --check tests/community-organisasi-runtime.test.mjs && node --check tests/community-intelligence-runtime.test.mjs && node --check tests/community-osint-runtime.test.mjs"
   },
   "engines": {
     "node": ">=20"

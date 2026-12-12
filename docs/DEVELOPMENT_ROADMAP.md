@@ -2,12 +2,13 @@
 
 Roadmap ini membedakan prototipe yang dapat didemonstrasikan dari sistem yang aman untuk penggunaan nyata. Jadwal final ditentukan setelah kapasitas tim, pendanaan, dan hasil audit kebutuhan tersedia.
 
-## Tahap 1 — Demonstrasi publik (berjalan)
+## Tahap 1 — Demonstrasi publik dan alat lokal (berjalan)
 - Portal IFJ dan identitas pencipta.
 - Kotak Alat Warga sebagai direktori referensi.
 - Bengkel dokumen dasar.
 - Formulir aduan simulasi dan kode pelacakan.
-- IFJ Intelligence Workbench berbasis aturan di browser.
+- IFJ Intelligence Workbench berbasis aturan di browser
+- Papan Kerja Komunitas lokal: tugas, agenda, dan kebutuhan/tawaran solidaritas dengan ekspor/impor JSON; data hanya tersimpan di browser perangkat pengguna.
 
 ## Tahap 2 — Fondasi operasional yang aman
 - Model ancaman dan pemetaan data.

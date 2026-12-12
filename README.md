@@ -17,7 +17,7 @@ IFJ Community is one independently maintained codebase with two intended install
 
 Both modes use the dedicated Community Supabase project `ruqomiqjvuwhkpiaalgu`, isolated from IFJ Core tables. The UI, feature logic, database schema, and security boundaries must remain consistent; only the hosting adapter and route base differ.
 
-The dual-hosting design is documented in [Dual Hosting Architecture](docs/DUAL_HOSTING_ARCHITECTURE.md). The central integration contract is in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md).
+The dual-hosting design is documented in [Dual Hosting Architecture](docs/DUAL_HOSTING_ARCHITECTURE.md). The [Standalone Deployment Guide](docs/STANDALONE_DEPLOYMENT.md) covers Cloudflare Worker staging. The central integration contract is in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md).
 
 **Status:** the standalone Worker adapter and route-isolation tests are implemented; CI is green on the adapter baseline. A real staging deployment is still required. Mounted installation still requires a separately reviewed change in the IFJ Core repository. Neither mode should be called production-ready until its staging acceptance tests pass.
 

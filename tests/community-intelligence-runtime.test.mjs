@@ -15,7 +15,7 @@ class Element {
  setAttribute(name,value){this.attributes[name]=value;}
 }
 function harness(){
- const ids=["docType","person","issue","events","request","draftOutput","timelineInput","timelineOutput","classifyInput","classifyOutput","hashFile","hashOutput"];
+ const ids=["docType","person","issue","events","request","draftOutput","timelineInput","timelineOutput","classifyInput","classifyOutput","hashFile","hashOutput","makeDraft","sortTimeline","classifyBtn","hashBtn"];
  const elements=new Map(ids.map(id=>[id,new Element(id)]));
  const tabs=["draft","timeline","classify","hash"].map(data=>{const e=new Element();e.dataset.tab=data;return e;});
  const panels=["draft","timeline","classify","hash"].map(id=>{const e=new Element(id);e.id=id;return e;});

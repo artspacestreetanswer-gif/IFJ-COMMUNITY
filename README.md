@@ -19,7 +19,7 @@ Both modes use the dedicated Community Supabase project `ruqomiqjvuwhkpiaalgu`, 
 
 The dual-hosting design is documented in [Dual Hosting Architecture](docs/DUAL_HOSTING_ARCHITECTURE.md). The central integration contract is in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md).
 
-**Status:** dual-hosting architecture is specified, but the standalone adapter and deployment smoke tests are not yet complete. Do not treat either mode as production-ready until its acceptance tests pass.
+**Status:** the standalone Worker adapter and route-isolation tests are implemented; CI is green on the adapter baseline. A real staging deployment is still required. Mounted installation still requires a separately reviewed change in the IFJ Core repository. Neither mode should be called production-ready until its staging acceptance tests pass.
 
 ## Database
 
@@ -65,7 +65,7 @@ npm run check:syntax
 npm test
 ```
 
-GitHub Actions runs these checks automatically. The legacy Worker/D1 files are historical prototype material and must not be used as a fallback for Community data or complaint intake. The planned standalone target uses a dedicated Community Worker entrypoint without a D1 binding; the mounted mode uses the Core server adapter.
+GitHub Actions runs these checks automatically. The legacy Worker/D1 files are historical prototype material and must not be used as a fallback for Community data or complaint intake. The standalone target now has a dedicated Community Worker entrypoint without a D1 binding (`wrangler.community.toml`); the mounted mode uses the Core server adapter. Both still require staging verification.
 
 
 ## Independensi, legalitas, dan privasi
@@ -76,4 +76,4 @@ Prinsip yang mengikat seluruh desain dan operasional modul dijelaskan dalam [Pri
 
 UrusWarga is intentionally held out of the active finishing scope. Its current page is a preview only and must not be represented as a completed service.
 
-Halaman `/community/uruswarga` menyediakan perbandingan teks nama dan tanggal yang diketik pengguna dari dua dokumen. Proses berjalan di browser, tanpa unggah, API, atau penyimpanan otomatis. Hasil hanya menunjukkan kesamaan/perbedaan teks; bukan pemeriksaan keaslian, keabsahan, atau legalitas dokumen. Pengguna tetap harus merujuk dokumen sumber dan instansi berwenang untuk koreksi atau keputusan administrasi.
+Halaman `/community/uruswarga` hanya menampilkan pemberitahuan Coming Soon. Tidak ada fitur input atau pengiriman data yang diaktifkan.

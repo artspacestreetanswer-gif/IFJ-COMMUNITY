@@ -1,18 +1,23 @@
 # IFJ Community — Central Platform Integration
 
-**Target:** mount the Community module at `/community` inside the live IFJ Core website.
-**Standalone deployment:** disabled.
+**Target:** one Community codebase with standalone hosting and mounted-module modes.
+**Mounted path:** `/community/*`; API namespace: `/api/community/*`.
+**Standalone target:** dedicated Cloudflare Worker + static assets, with no legacy D1 dependency.
 **Database:** dedicated Supabase project `ruqomiqjvuwhkpiaalgu`, isolated from the Core database.
 **Creator:** Drianda Alpha (RIAN) · Street Answer Artspace (SAA).
 
+See [Dual Hosting Architecture](DUAL_HOSTING_ARCHITECTURE.md) for the shared runtime, route contract, deployment targets, and acceptance tests.
+
 ## Agreed architecture
 
-- IFJ Core remains the only public website and the only website deployment.
-- IFJ Community remains a separate source repository and independently maintained module.
+- IFJ Community remains a separately maintained source repository and one codebase.
+- The same Community codebase is intended to support a standalone deployment and a mounted installation inside IFJ Core.
+- Standalone deployment must use a dedicated Community Worker entrypoint; it must not reuse the legacy D1 prototype.
 - The central application exposes the module under the distinct path `/community`.
 - Community data remains in its own Supabase project and uses the `community_*` table namespace.
 - The module must not read or write Core tables unless a later, explicit integration contract permits it.
-- No second domain, Cloudflare Worker, or standalone Community deployment is required.
+- The mounted installation does not require a second domain or separate Community deployment.
+- The standalone installation may use its own domain and dedicated hosting runtime.
 
 ## Route map
 
@@ -65,7 +70,7 @@ Prefer server-side access for all writes. If the service role is not yet configu
 
 ## Important current limitation
 
-The central production repository is not accessible through the currently connected GitHub repository permission, so this repository cannot safely register the route, add the module to the Core build, or verify the live URL. This integration contract is prepared here; it is not a claim that `/community` is already live.
+The central production repository is not accessible through the currently connected GitHub repository permission, so this repository cannot safely register the route, add the module to the Core build, or verify the live URL. This integration contract is prepared here; it is not a claim that `/community` is already live. Standalone hosting is also not yet deploy-ready until its dedicated adapter and smoke tests are implemented.
 
 The central repository must be made available to the GitHub connection or its relevant source files supplied before making production changes. No change to the Core production repository has been made by this module PR.
 

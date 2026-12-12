@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node --test",
     "test:watch": "node --test --watch",
-    "check:syntax": "node --check src/community/public-data.mjs && node --check tests/community-public-data.test.mjs && node --check src/community/http.mjs && node --check tests/community-http.test.mjs"
+    "check:syntax": "node --check src/community/public-data.mjs && node --check tests/community-public-data.test.mjs && node --check src/community/http.mjs && node --check tests/community-http.test.mjs && node --check tests/community-pages.test.mjs"
   },
   "engines": {
     "node": ">=20"

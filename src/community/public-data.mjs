@@ -1,8 +1,17 @@
 /**
  * IFJ Community — server-side Supabase public-data adapter.
  * Read-only by design. Never import into browser bundles or pass a service-role key.
+ * RLS remains the authoritative public visibility boundary.
  */
-const TABLES = Object.freeze({ institutions: "community_institutions", articles: "community_articles" });
+const TABLES = Object.freeze({
+  institutions: "community_institutions",
+  articles: "community_articles",
+  organizations: "community_organizations",
+  projects: "community_projects",
+  tasks: "community_tasks",
+  events: "community_events",
+  resources: "community_resource_posts"
+});
 function required(value, name) {
   if (typeof value !== "string" || value.trim() === "") throw new Error(`Missing required Community server configuration: ${name}`);
   return value.trim();
@@ -27,18 +36,35 @@ async function requestRows({ baseUrl, anonKey, table, query, fetchImpl }) {
 export function createCommunityPublicDataClient(env, fetchImpl = fetch) {
   const baseUrl = normalizeBaseUrl(env.IFJ_COMMUNITY_SUPABASE_URL);
   const anonKey = required(env.IFJ_COMMUNITY_SUPABASE_ANON_KEY, "IFJ_COMMUNITY_SUPABASE_ANON_KEY");
+  const list = (table, query) => requestRows({ baseUrl, anonKey, table, query, fetchImpl });
   return Object.freeze({
-    async listInstitutions() {
-      return requestRows({ baseUrl, anonKey, table: TABLES.institutions, query: {
-        select: "id,name,institution_type,region,contact_url,contact_phone,description",
-        active: "eq.true", verified: "eq.true", order: "name.asc", limit: "100"
-      }, fetchImpl });
-    },
-    async listPublishedArticles() {
-      return requestRows({ baseUrl, anonKey, table: TABLES.articles, query: {
-        select: "slug,title,summary,body,author_name,category,published_at",
-        status: "eq.published", order: "published_at.desc", limit: "50"
-      }, fetchImpl });
-    }
+    listInstitutions: () => list(TABLES.institutions, {
+      select: "id,name,institution_type,region,contact_url,contact_phone,description",
+      active: "eq.true", verified: "eq.true", order: "name.asc", limit: "100"
+    }),
+    listPublishedArticles: () => list(TABLES.articles, {
+      select: "slug,title,summary,body,author_name,category,published_at",
+      status: "eq.published", order: "published_at.desc", limit: "50"
+    }),
+    listVerifiedOrganizations: () => list(TABLES.organizations, {
+      select: "id,slug,name,description,region,website_url",
+      verification_status: "eq.verified", visibility: "eq.public", order: "name.asc", limit: "100"
+    }),
+    listPublicProjects: () => list(TABLES.projects, {
+      select: "id,organization_id,slug,title,description,region,status",
+      status: "in.(active,completed)", visibility: "eq.public", order: "created_at.desc", limit: "100"
+    }),
+    listOpenTasks: () => list(TABLES.tasks, {
+      select: "id,project_id,title,description,role_needed,due_date,status",
+      status: "in.(open,in_progress)", visibility: "eq.public", order: "due_date.asc", limit: "100"
+    }),
+    listPublishedEvents: () => list(TABLES.events, {
+      select: "id,organization_id,title,description,starts_at,ends_at,location_general",
+      status: "eq.published", visibility: "eq.public", order: "starts_at.asc", limit: "100"
+    }),
+    listOpenResources: () => list(TABLES.resources, {
+      select: "id,organization_id,post_type,item,description,region,status",
+      status: "eq.open", visibility: "eq.public", order: "created_at.desc", limit: "100"
+    })
   });
 }

@@ -79,6 +79,7 @@ footer{padding:25px 5%;border-top:1px solid var(--line);color:var(--muted);font-
   <section id="aduan">
     <h2>Posko Aduan — data uji</h2>
     <p class="muted">Jangan kirim laporan nyata atau informasi yang dapat mengidentifikasi seseorang pada versi ini.</p>
+    <div class="notice"><strong>Posko Aduan belum menerima laporan nyata.</strong> Formulir ini hanya tampilan rancangan. Data tidak dikirim atau disimpan. Jangan masukkan informasi pribadi atau bukti sensitif.</div>
     <form id="reportForm">
       <label>Kategori
         <select name="category" required>
@@ -159,27 +160,13 @@ async function api(path, options={}) {
   if (!response.ok) throw new Error(data.error || "Permintaan gagal.");
   return data;
 }
-$("#reportForm").addEventListener("submit", async (event) => {
+$("#reportForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  const output = $("#reportResult");
-  output.textContent = "Mengirim…";
-  const values = Object.fromEntries(new FormData(event.currentTarget).entries());
-  try {
-    const result = await api("/api/community/reports", {method:"POST", body:JSON.stringify(values)});
-    output.textContent = "Aduan uji diterima.\nKode pelacakan: " + result.tracking_code + "\nSimpan kode ini. " + result.message;
-    event.currentTarget.reset();
-  } catch (error) { output.textContent = error.message; }
+  $("#reportResult").textContent = "Posko Aduan belum aktif. Tidak ada data yang dikirim atau disimpan. Gunakan hanya kanal resmi yang sudah diverifikasi untuk laporan nyata.";
 });
-$("#trackForm").addEventListener("submit", async (event) => {
+$("#trackForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  const output = $("#trackResult");
-  output.textContent = "Memeriksa…";
-  const code = new FormData(event.currentTarget).get("code");
-  try {
-    const result = await api("/api/community/reports/track", {method:"POST", body:JSON.stringify({code})});
-    const r = result.report;
-    output.textContent = "Judul: " + r.title + "\nKategori: " + r.category + "\nWilayah: " + r.region + "\nStatus: " + r.status + "\nDiterima: " + r.created_at;
-  } catch (error) { output.textContent = error.message; }
+  $("#trackResult").textContent = "Pelacakan aduan belum aktif pada modul ini. Jangan kirim kode atau informasi perkara melalui formulir demo.";
 });
 function makeCard(title, description, extra="") {
   const card = document.createElement("article");

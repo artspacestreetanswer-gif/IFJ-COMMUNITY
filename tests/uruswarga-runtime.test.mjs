@@ -25,7 +25,7 @@ function boot(html) {
       append(...items) { this.children.push(...items); }
     })
   };
-  const script = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].at(-1)?.[1];
+  const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].at(-1)?.[1];
   assert.ok(script, "UrusWarga page should contain its application script");
   new Script(script).runInContext(createContext({ document, console }));
   return { get };
@@ -64,7 +64,7 @@ test("UrusWarga clears all fields and does not upload or persist personal data",
   get("clear").listeners.click();
   assert.equal(get("a-name").value, "");
   assert.equal(get("results").hidden, true);
-  assert.doesNotMatch(html, /fetch\\s*\\(/);
+  assert.doesNotMatch(html, /fetch\s*\(/);
   assert.doesNotMatch(html, /localStorage|sessionStorage|indexedDB/);
   assert.match(html, /tidak ada foto, berkas, atau isi formulir yang diunggah/i);
 });

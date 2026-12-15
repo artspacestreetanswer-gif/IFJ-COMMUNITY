@@ -22,7 +22,7 @@ Maintain one Community codebase with two installation modes: standalone hosting 
 
 The Worker serves the Community static assets, maps root and friendly routes, delegates only `/api/community/*` to the shared handler, and returns 404 for unrelated legacy API paths. Report intake and tracking remain 503-disabled. Baseline security headers are added to Worker responses.
 
-Run locally with `npx wrangler dev`. Configure the two Community Supabase values as Worker secrets before staging. A real staging deployment and browser smoke tests remain outstanding.
+Run locally with `npx wrangler dev`. CI runs `npx wrangler@4 deploy --dry-run` to validate the Worker bundle without deploying. Configure the two Community Supabase values as Worker secrets before staging. A real staging deployment and browser smoke tests remain outstanding.
 
 ## Mounted IFJ Core mode
 

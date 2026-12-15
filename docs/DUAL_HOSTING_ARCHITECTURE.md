@@ -1,6 +1,6 @@
 # IFJ Community — Dual Hosting Architecture
 
-**Status:** standalone adapter and automated route tests implemented; Cloudflare staging validation pending. Mounted Core integration remains a separate reviewed change.
+**Status:** standalone adapter, automated route tests, and Cloudflare Wrangler bundle dry-run are passing in CI. Live staging deployment and browser smoke tests remain pending. Mounted Core integration remains a separate reviewed change.
 **Owner:** Drianda Alpha (RIAN) · Street Answer Artspace (SAA)
 
 ## Goal

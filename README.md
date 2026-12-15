@@ -19,7 +19,7 @@ Both modes use the dedicated Community Supabase project `ruqomiqjvuwhkpiaalgu`, 
 
 The dual-hosting design is documented in [Dual Hosting Architecture](docs/DUAL_HOSTING_ARCHITECTURE.md). The [Standalone Deployment Guide](docs/STANDALONE_DEPLOYMENT.md) covers Cloudflare Worker staging. The central integration contract is in [Central Integration Contract](docs/CENTRAL_INTEGRATION.md).
 
-**Status:** the standalone Worker adapter and route-isolation tests are implemented; CI is green on the adapter baseline. A real staging deployment is still required. Mounted installation still requires a separately reviewed change in the IFJ Core repository. Neither mode should be called production-ready until its staging acceptance tests pass.
+**Status:** the standalone Worker adapter, route-isolation tests, JavaScript syntax checks, unit tests, and Cloudflare Wrangler bundle dry-run pass in CI. A real staging deployment and browser smoke tests are still required. Mounted installation still requires a separately reviewed change in the IFJ Core repository. Neither mode should be called production-ready until its staging acceptance tests pass.
 
 ## Database
 
